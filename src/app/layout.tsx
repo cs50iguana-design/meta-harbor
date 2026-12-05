@@ -17,13 +17,13 @@ const grotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://metaharbor.vercel.app"),
+  metadataBase: new URL("https://meta-harbor-6zy.pages.dev"),
   title: {
     default: `${site.brand.name} — ${site.brand.tagline}`,
     template: `%s — ${site.brand.name}`,
   },
   description:
-    "AI-assisted advertising management, research, and creative production designed around your business objectives. Meta Ads Management, YouTube SEO, and short-form video editing — an independent practice by Ali Umer.",
+    "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence. Meta Ads management, YouTube SEO and short-form video editing — an independent practice by Ali Umer.",
   keywords: [
     "Meta Ads Management",
     "Facebook Ads",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${site.brand.name} — ${site.brand.tagline}`,
     description:
-      "AI-assisted advertising management, research, and creative production designed around your business objectives.",
+      "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence.",
     type: "website",
     images: ["/og.jpg"],
   },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.brand.name} — ${site.brand.tagline}`,
     description:
-      "AI-assisted advertising management, research, and creative production designed around your business objectives.",
+      "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence.",
     images: ["/og.jpg"],
   },
 };
