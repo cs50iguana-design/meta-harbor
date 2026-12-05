@@ -27,7 +27,7 @@ export const site = {
     name: "Meta Harbor",
     founder: "Ali Umer",
     role: "Founder — Advertising & Creative",
-    tagline: "Smarter Advertising. Better Creative. Informed Decisions.",
+    tagline: "Marketing Strategy. Creative Execution. Measurable Growth.",
   },
 
   /* ------------------------------------------------------------------
@@ -74,12 +74,13 @@ export const site = {
      HERO — the first screen visitors see
   ------------------------------------------------------------------ */
   hero: {
-    eyebrow: "Independent · AI-assisted · Strategy-first",
-    headlineLine1: "Smarter Advertising.",
-    headlineLine2: "Better Creative.",
-    headlineLine3: "Informed Decisions.",
+    eyebrow: "Meta Ads · YouTube SEO · Short-Form Creative",
+    headline: "Turn Your Marketing Into Measurable Growth.",
+    /* The part of the headline shown in deep blue — keep the spelling
+       identical to the end of "headline" above. */
+    headlineAccent: "Measurable Growth.",
     subheadline:
-      "AI-assisted advertising management, research, and creative production — designed around your business objectives.",
+      "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence.",
     primaryCtaLabel: "Start a conversation",
     secondaryCtaLabel: "See how I work",
     principles: [
@@ -102,38 +103,39 @@ export const site = {
       badge: "Flagship Service",
       title: "Meta Ads Management",
       description:
-        "Full management of Facebook and Instagram advertising — from strategy and audience research to campaign builds, monitoring, and weekly reporting.",
+        "Full-funnel Facebook and Instagram advertising — strategy, audience research, campaign builds, creative testing and weekly optimisation.",
       features: [
-        "Facebook & Instagram Ads",
         "Campaign strategy & planning",
-        "Audience & geographic research",
-        "Competitor ad research",
-        "Monitoring & optimisation",
-        "Budget allocation & analysis",
+        "Audience & competitor research",
+        "Campaign setup & management",
+        "Creative testing & iteration",
+        "Performance monitoring",
+        "Reporting & optimisation",
       ],
       ctaLabel: "Explore the flagship",
     },
     youtubeSeo: {
       title: "YouTube SEO",
       description:
-        "Making your channel and videos easier to find — keyword research, optimised titles and descriptions, and content strategy that supports discoverability.",
+        "Keyword research, video optimisation and channel strategy that make your content easier to find — and easier to choose.",
       features: [
-        "Channel & video SEO",
         "Keyword research",
-        "Competitor channel analysis",
-        "Title & description optimisation",
+        "Video optimisation",
+        "Titles & descriptions",
+        "Search visibility",
+        "Channel growth strategy",
       ],
       ctaLabel: "See the approach",
     },
     videoEditing: {
-      title: "Short-Form Video Editing",
+      title: "Reels & Video Editing",
       description:
-        "Scroll-stopping vertical video: Reels, promotional cuts, and advertising creatives — including AI-assisted production from your raw footage.",
+        "Short-form video built to stop the scroll — Reels, advertising creatives and social content with captions and visual storytelling.",
       features: [
-        "Instagram & Facebook Reels",
-        "Promotional videos",
-        "Ad creatives",
-        "AI-assisted enhancement",
+        "Short-form video editing",
+        "Advertising creatives",
+        "Social media content",
+        "Captions & visual storytelling",
       ],
       ctaLabel: "Watch the samples",
     },
@@ -143,22 +145,19 @@ export const site = {
      META ADS FLAGSHIP SECTION — the deep-dive below the service cards
   ------------------------------------------------------------------ */
   metaAdsDetail: {
-    eyebrow: "Flagship Service",
+    eyebrow: "Flagship Service — Meta Ads",
     heading: "Meta Ads, managed end-to-end",
     intro:
       "Interactive performance dashboard. Explore how campaign metrics, audience insights and performance reports are organised and analysed.",
     includedLabel: "What's included",
     included: [
       "Facebook & Instagram Ads management",
-      "Meta Business Suite & Ads Manager setup",
-      "Campaign planning & strategy",
-      "Business objective analysis",
-      "Target market understanding",
-      "Audience demographics research",
-      "Geographic targeting research",
-      "Competitor advertising research",
-      "Campaign monitoring & optimisation",
+      "Campaign strategy & planning",
+      "Audience & competitor research",
+      "Geographic & demographic targeting",
+      "Creative testing & iteration",
       "Budget allocation & performance analysis",
+      "Monitoring & weekly optimisation",
       "Weekly performance reporting",
     ],
     processStripLabel: "The six-step workflow",
@@ -170,7 +169,7 @@ export const site = {
      BEFORE / AFTER — the interactive campaign comparison
   ------------------------------------------------------------------ */
   beforeAfter: {
-    eyebrow: "Campaign Visualization",
+    eyebrow: "Campaign Comparison",
     heading: "Campaign Performance Comparison",
     intro:
       "Explore a sample comparison of campaign performance, advertising costs and conversion metrics.",
@@ -225,7 +224,7 @@ export const site = {
     eyebrow: "Research & Strategy",
     heading: "Decisions informed by research, not guesswork",
     intro:
-      "AI-assisted tools widen the lens — competitor research, market data, audience insights, and campaign numbers become inputs for clearer strategy.",
+      "AI-assisted tools widen the lens — competitor research, market data, audience insights and campaign numbers become inputs for clearer strategy.",
     hubLabel: "AI-assisted analysis",
     inputs: [
       {
@@ -296,9 +295,9 @@ export const site = {
     ],
     competitorsHeading: "Competitor channels",
     competitors: [
-      { channel: "Competitor A", subs: "128k", avgViews: "18.2k", gap: "no upload in 21 days" },
-      { channel: "Competitor B", subs: "86k", avgViews: "9.7k", gap: "shorts only" },
-      { channel: "Competitor C", subs: "41k", avgViews: "6.3k", gap: "no SEO titles" },
+      { channel: "Competitor A", subs: "128k", avgViews: "18.2k", gap: "No upload in 21 days" },
+      { channel: "Competitor B", subs: "86k", avgViews: "9.7k", gap: "Shorts only" },
+      { channel: "Competitor C", subs: "41k", avgViews: "6.3k", gap: "No SEO titles" },
     ],
     checklistHeading: "Optimisation checklist",
     checklist: [
@@ -473,7 +472,7 @@ export const site = {
       "Short-form video editing",
       "Not sure yet — let's talk",
     ],
-    submitLabel: "Prepare message",
+    submitLabel: "Send message",
     preparedNote:
       "Your message is ready below. Contact links are being set up — copy it and send it from your email or WhatsApp app.",
     copiedNote: "Copied — paste it anywhere.",
