@@ -41,7 +41,9 @@ function KpiCard({
     duration: 1.4 + index * 0.08,
     format: (n) =>
       `${kpi.prefix ?? ""}${
-        decimals ? n.toFixed(decimals) : Math.round(n).toLocaleString("en-US")
+        decimals
+          ? n.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+          : Math.round(n).toLocaleString("en-US")
       }${kpi.suffix ?? ""}`,
   });
 
@@ -61,26 +63,24 @@ function KpiCard({
       .join(" ");
   }, [kpi]);
 
-  const deltaTone = kpi.dir === "flat" ? "text-faint" : kpi.good ? "text-good" : "text-bad";
+  const deltaTone = kpi.dir === "flat" ? "text-muted" : kpi.good ? "text-good" : "text-bad";
 
   return (
-    <div className="rounded-xl border border-line bg-white/[0.02] px-4 py-3.5 transition-colors duration-300 hover:border-accent/30">
+    <div className="rounded-xl border border-line bg-white px-4 py-3.5 transition-colors duration-300 hover:border-brand/40">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">
+        <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">
           {kpi.label}
         </span>
         <span className={`text-[10.5px] font-semibold tabular-nums ${deltaTone}`}>
           {kpi.dir === "up" ? "▲" : kpi.dir === "down" ? "▼" : "—"} {kpi.delta}
         </span>
       </div>
-      <div className="mt-1.5 flex items-end justify-between gap-3">
-        <span className="font-display text-[1.35rem] font-semibold tabular-nums leading-none text-frost">
-          {value}
-        </span>
-        <svg viewBox="0 0 72 22" className="h-5 w-[72px] shrink-0 opacity-80" aria-hidden="true">
-          <path d={sparkD} fill="none" stroke="#22d3ee" strokeWidth="1.6" strokeLinecap="round" />
-        </svg>
+      <div className="mt-2 font-display text-[1.35rem] font-semibold tabular-nums leading-none text-ink">
+        {value}
       </div>
+      <svg viewBox="0 0 72 22" className="mt-2.5 h-[18px] w-[72px]" aria-hidden="true">
+        <path d={sparkD} fill="none" stroke="#0891b2" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
     </div>
   );
 }
@@ -129,49 +129,49 @@ function LiveChart({ active }: { active: boolean }) {
   }, [series]);
 
   return (
-    <div className="rounded-xl border border-line bg-white/[0.02] p-4">
+    <div className="rounded-xl border border-line bg-white p-4">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <span className="text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">
+        <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">
           Performance over time
         </span>
-        <div className="flex items-center gap-4 text-[10.5px] text-mist">
-          <span className="flex items-center gap-1.5"><span className="h-[3px] w-4 rounded-full bg-accent" />Impressions</span>
-          <span className="flex items-center gap-1.5"><span className="h-[3px] w-4 rounded-full bg-good" />Conversions</span>
+        <div className="flex items-center gap-4 text-[10.5px] text-muted">
+          <span className="flex items-center gap-1.5"><span className="h-[3px] w-4 rounded-full bg-brand" />Impressions</span>
+          <span className="flex items-center gap-1.5"><span className="h-[3px] w-4 rounded-full bg-cyan" />Conversions</span>
         </div>
       </div>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Illustrative animated campaign performance chart — fictional data">
+      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Illustrative animated campaign performance chart — sample data">
         <defs>
           <linearGradient id="chartArea" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#22d3ee" stopOpacity="0.25" />
-            <stop offset="1" stopColor="#22d3ee" stopOpacity="0" />
+            <stop offset="0" stopColor="#1d4ed8" stopOpacity="0.16" />
+            <stop offset="1" stopColor="#1d4ed8" stopOpacity="0" />
           </linearGradient>
         </defs>
         {geo.yTicks.map((t, i) => (
           <g key={i}>
-            <line x1={PAD.l} y1={t.y} x2={W - PAD.r} y2={t.y} stroke="rgba(148,163,184,0.1)" strokeDasharray="3 5" />
+            <line x1={PAD.l} y1={t.y} x2={W - PAD.r} y2={t.y} stroke="rgba(15,23,42,0.07)" strokeDasharray="3 5" />
             <text x={PAD.l - 7} y={t.y + 3} textAnchor="end" fontSize="9" fill="#64748b">{t.label}</text>
           </g>
         ))}
         {geo.xTicks.map((t, i) => (
           <text key={i} x={t.x} y={H - 8} textAnchor="middle" fontSize="9" fill="#64748b">{t.label}</text>
         ))}
-        <path d={geo.convLine} fill="none" stroke="#34d399" strokeWidth="1.6" strokeOpacity="0.75" />
+        <path d={geo.convLine} fill="none" stroke="#0891b2" strokeWidth="1.6" strokeOpacity="0.85" />
         <path d={geo.area} fill="url(#chartArea)" />
         <path
           d={geo.line}
           fill="none"
-          stroke="#22d3ee"
+          stroke="#1d4ed8"
           strokeWidth="2.4"
           strokeLinecap="round"
           style={{ transition: "d 0.6s cubic-bezier(0.22,1,0.36,1)" }}
         />
         {!reduce && (
           <g>
-            <circle cx={geo.lastX} cy={geo.lastY} r="6" fill="#22d3ee" opacity="0.25">
+            <circle cx={geo.lastX} cy={geo.lastY} r="6" fill="#1d4ed8" opacity="0.22">
               <animate attributeName="r" values="6;14" dur="1.8s" repeatCount="indefinite" />
-              <animate attributeName="opacity" values="0.28;0" dur="1.8s" repeatCount="indefinite" />
+              <animate attributeName="opacity" values="0.22;0" dur="1.8s" repeatCount="indefinite" />
             </circle>
-            <circle cx={geo.lastX} cy={geo.lastY} r="4" fill="#67e8f9" stroke="#05070c" strokeWidth="1.5" />
+            <circle cx={geo.lastX} cy={geo.lastY} r="4" fill="#1d4ed8" stroke="#ffffff" strokeWidth="1.5" />
           </g>
         )}
       </svg>
@@ -193,13 +193,13 @@ function AudiencePanel({ active }: { active: boolean }) {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border border-line bg-white/[0.02] p-4">
-        <div className="mb-3 text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">
+      <div className="rounded-xl border border-line bg-white p-4">
+        <div className="mb-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">
           Audience breakdown
         </div>
         <div className="flex items-center gap-4">
           <svg viewBox="0 0 44 44" className="h-[104px] w-[104px] shrink-0 -rotate-90" aria-hidden="true">
-            <circle cx="22" cy="22" r={R} fill="none" stroke="rgba(148,163,184,0.12)" strokeWidth="6" />
+            <circle cx="22" cy="22" r={R} fill="none" stroke="#eef1f6" strokeWidth="6" />
             {segments.map((s, i) => (
               <motion.circle
                 key={s.label}
@@ -209,44 +209,45 @@ function AudiencePanel({ active }: { active: boolean }) {
                 fill="none"
                 stroke={s.color}
                 strokeWidth="6"
-                strokeDasharray={`${s.pct} ${100 - s.pct}`}
+                strokeLinecap="butt"
+                strokeDasharray={`${s.pct - 1} ${100 - s.pct + 1}`}
                 initial={reduce ? undefined : { strokeDashoffset: -s.start - s.pct }}
                 animate={active ? { strokeDashoffset: -s.start } : {}}
                 transition={{ duration: 1.1, delay: 0.2 + i * 0.14, ease: [0.22, 1, 0.36, 1] }}
               />
             ))}
           </svg>
-          <ul className="flex-1 space-y-1.5">
+          <ul className="min-w-0 flex-1 space-y-1.5">
             {demoAudience.map((a) => (
               <li key={a.label} className="flex items-center justify-between gap-3 text-[11.5px]">
-                <span className="flex items-center gap-2 text-mist">
+                <span className="flex items-center gap-2 text-muted">
                   <span className="h-2 w-2 rounded-[3px]" style={{ background: a.color }} />
                   {a.label}
                 </span>
-                <span className="tabular-nums font-medium text-frost/90">{a.pct}%</span>
+                <span className="tabular-nums font-medium text-ink">{a.pct}%</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
 
-      <div className="rounded-xl border border-line bg-white/[0.02] p-4">
-        <div className="mb-3 text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">
+      <div className="rounded-xl border border-line bg-white p-4">
+        <div className="mb-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">
           Top locations
         </div>
         <ul className="space-y-2">
           {demoLocations.map((l, i) => (
             <li key={l.label} className="flex items-center gap-2.5 text-[11.5px]">
-              <span className="w-[68px] shrink-0 text-mist">{l.label}</span>
-              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/5">
+              <span className="w-[68px] shrink-0 text-muted">{l.label}</span>
+              <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface">
                 <motion.span
-                  className="block h-full rounded-full bg-gradient-to-r from-accent to-accent/50"
+                  className="block h-full rounded-full bg-brand"
                   initial={reduce ? undefined : { width: 0 }}
                   animate={active ? { width: `${l.pct * 2.4}%` } : {}}
                   transition={{ duration: 0.9, delay: 0.15 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 />
               </span>
-              <span className="w-8 text-right tabular-nums text-frost/90">{l.pct}%</span>
+              <span className="w-8 text-right tabular-nums font-medium text-ink">{l.pct}%</span>
             </li>
           ))}
         </ul>
@@ -260,55 +261,58 @@ function AudiencePanel({ active }: { active: boolean }) {
 const statusStyle: Record<CampaignStatus, string> = {
   Active: "bg-good/10 text-good",
   Learning: "bg-warn/10 text-warn",
-  Paused: "bg-white/6 text-mist",
+  Paused: "bg-surface text-muted border border-line",
 };
-
 function CampaignTable({ active }: { active: boolean }) {
   return (
-    <div className="overflow-hidden rounded-xl border border-line bg-white/[0.02]">
-      <div className="flex items-center justify-between px-4 py-3">
-        <span className="text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">Campaigns</span>
-        <span className="text-[10.5px] text-mist">
-          <span className="mr-3 inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-good" />3 active</span>
-          <span className="mr-3 inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-warn animate-pulse-dot" />1 learning</span>
-          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-slate-400" />1 paused</span>
+    <div className="overflow-hidden rounded-xl border border-line bg-white">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <span className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">Campaigns</span>
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10.5px] text-muted">
+          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-good" />3 active</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-warn animate-pulse-dot" />1 learning</span>
+          <span className="inline-flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-faint" />1 paused</span>
         </span>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[560px] text-left text-[11.5px]">
           <thead>
-            <tr className="border-t border-line text-[9.5px] uppercase tracking-[0.1em] text-faint">
-              <th className="px-4 py-2.5 font-medium">Campaign</th>
-              <th className="px-3 py-2.5 font-medium">Status</th>
-              <th className="px-3 py-2.5 font-medium">Budget</th>
-              <th className="px-3 py-2.5 font-medium">Impr.</th>
-              <th className="px-3 py-2.5 font-medium">CTR</th>
-              <th className="px-3 py-2.5 font-medium">CPC</th>
-              <th className="px-3 py-2.5 text-right font-medium">Conv.</th>
+            <tr className="border-t border-line bg-surface/60 text-[9.5px] uppercase tracking-[0.1em] text-muted">
+              <th className="px-4 py-2.5 font-semibold">Campaign</th>
+              <th className="px-3 py-2.5 font-semibold">Status</th>
+              <th className="px-3 py-2.5 font-semibold">Budget</th>
+              <th className="px-3 py-2.5 font-semibold">Impr.</th>
+              <th className="px-3 py-2.5 font-semibold">CTR</th>
+              <th className="px-3 py-2.5 font-semibold">CPC</th>
+              <th className="px-4 py-2.5 text-right font-semibold">Conv.</th>
             </tr>
           </thead>
           <tbody>
             {demoCampaigns.map((c, i) => (
               <tr
                 key={c.name}
-                className="border-t border-line/60 transition-colors hover:bg-white/[0.02]"
+                className="border-t border-line/70 transition-colors hover:bg-surface/70"
                 style={{
                   opacity: active ? 1 : 0.001,
                   transition: `opacity 0.6s ${0.15 + i * 0.08}s`,
                 }}
               >
-                <td className="px-4 py-2.5 font-medium text-frost/90">{c.name}</td>
+                <td className="whitespace-nowrap px-4 py-2.5 font-medium text-ink">{c.name}</td>
                 <td className="px-3 py-2.5">
                   <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusStyle[c.status]}`}>
-                    {c.status === "Learning" && <span className="h-1 w-1 rounded-full bg-warn animate-pulse-dot" />}
+                    {c.status === "Learning" ? (
+                      <span className="h-1 w-1 rounded-full bg-warn animate-pulse-dot" />
+                    ) : (
+                      <span className={`h-1 w-1 rounded-full ${c.status === "Active" ? "bg-good" : "bg-faint"}`} />
+                    )}
                     {c.status}
                   </span>
                 </td>
-                <td className="px-3 py-2.5 tabular-nums text-mist">{c.budget}</td>
-                <td className="px-3 py-2.5 tabular-nums text-mist">{c.impressions}</td>
-                <td className="px-3 py-2.5 tabular-nums text-mist">{c.ctr}</td>
-                <td className="px-3 py-2.5 tabular-nums text-mist">{c.cpc}</td>
-                <td className="px-3 py-2.5 text-right font-semibold tabular-nums text-frost">{c.conv}</td>
+                <td className="px-3 py-2.5 tabular-nums text-muted">{c.budget}</td>
+                <td className="px-3 py-2.5 tabular-nums text-muted">{c.impressions}</td>
+                <td className="px-3 py-2.5 tabular-nums text-muted">{c.ctr}</td>
+                <td className="px-3 py-2.5 tabular-nums text-muted">{c.cpc}</td>
+                <td className="whitespace-nowrap px-4 py-2.5 text-right font-semibold tabular-nums text-ink">{c.conv}</td>
               </tr>
             ))}
           </tbody>
@@ -329,15 +333,14 @@ function CreativeStrip() {
           className="group relative aspect-[9/14] overflow-hidden rounded-xl border border-line"
           style={{ background: `linear-gradient(150deg, ${c.from}, ${c.to})` }}
         >
-          <div className="absolute inset-0 bg-ink/40 transition-opacity duration-300 group-hover:opacity-10" />
-          <div className="animate-sheen absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/15 to-transparent" style={{ animationDelay: `${i * 0.7}s` }} />
-          <span className="absolute left-2 top-2 rounded-md bg-ink/55 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-frost/80 backdrop-blur-sm">
+          <div className="animate-sheen absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/20 to-transparent" style={{ animationDelay: `${i * 0.7}s` }} />
+          <span className="absolute left-2 top-2 rounded-md bg-ink/55 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
             {String(i + 1).padStart(2, "0")}
           </span>
-          <span className="absolute inset-0 m-auto flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-ink/45 text-white backdrop-blur-sm transition-transform duration-300 group-hover:scale-110">
+          <span className="absolute inset-0 m-auto flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-brand shadow-sm transition-transform duration-300 group-hover:scale-110">
             <IconPlay className="ml-0.5 h-3.5 w-3.5" />
           </span>
-          <span className="absolute inset-x-2 bottom-2 text-center text-[9.5px] font-medium text-white/85">{c.label}</span>
+          <span className="absolute inset-x-2 bottom-2 text-center text-[9.5px] font-medium text-white">{c.label}</span>
         </div>
       ))}
     </div>
@@ -356,19 +359,19 @@ const flowIcons: Record<string, React.ReactNode> = {
 function FlowStrip({ active }: { active: boolean }) {
   const reduce = useReducedMotion();
   return (
-    <div className="rounded-xl border border-line bg-white/[0.02] px-5 py-4">
-      <div className="mb-3 text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">
+    <div className="rounded-xl border border-line bg-white px-5 py-4">
+      <div className="mb-3 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">
         How it connects — research, targeting, campaigns, reporting
       </div>
       <div className="relative flex items-center justify-between gap-2">
         <svg className="pointer-events-none absolute inset-x-6 top-[18px] hidden h-2 w-[calc(100%-3rem)] sm:block" aria-hidden="true">
-          <line x1="0" y1="4" x2="100%" y2="4" stroke="rgba(148,163,184,0.2)" strokeWidth="1.5" />
+          <line x1="0" y1="4" x2="100%" y2="4" stroke="rgba(15,23,42,0.12)" strokeWidth="1.5" />
           <line
             x1="0"
             y1="4"
             x2="100%"
             y2="4"
-            stroke="#22d3ee"
+            stroke="#1d4ed8"
             strokeWidth="1.5"
             strokeDasharray="4 24"
             className={reduce ? "" : "animate-dash-flow"}
@@ -378,13 +381,13 @@ function FlowStrip({ active }: { active: boolean }) {
           <div key={f.key} className="relative z-10 flex flex-col items-center gap-1.5">
             <span
               className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-500 ${
-                active ? "border-accent/50 bg-accent/12 text-accent" : "border-line bg-panel text-mist"
+                active ? "border-brand/40 bg-brand-tint text-brand" : "border-line bg-surface text-muted"
               }`}
               style={{ transitionDelay: `${i * 0.18}s` }}
             >
               {flowIcons[f.icon]}
             </span>
-            <span className="text-[10.5px] font-medium text-mist">{f.label}</span>
+            <span className="text-[10.5px] font-medium text-muted">{f.label}</span>
           </div>
         ))}
       </div>
@@ -399,16 +402,14 @@ export function AdsDashboard() {
   const inView = useInView(wrapRef, { amount: 0.2 });
 
   return (
-    <div ref={wrapRef} className="panel noise relative overflow-hidden rounded-3xl shadow-[0_40px_120px_-40px_rgba(0,0,0,0.8)]">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" />
-
+    <div ref={wrapRef} className="card relative min-w-0 overflow-hidden rounded-3xl shadow-[0_30px_90px_-40px_rgba(15,23,42,0.25)]">
       {/* top bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line/70 px-5 py-3.5 sm:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface/70 px-5 py-3.5 sm:px-6">
         <div className="flex flex-wrap items-center gap-2.5">
-          <span className="rounded-lg border border-line bg-white/[0.03] px-3 py-1.5 text-[11.5px] font-medium text-frost/90">
+          <span className="rounded-lg border border-line bg-white px-3 py-1.5 text-[11.5px] font-medium text-ink shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
             Campaign · Conversions — Spring Launch
           </span>
-          <span className="rounded-lg border border-line bg-white/[0.03] px-2.5 py-1.5 text-[10.5px] text-mist">
+          <span className="rounded-lg border border-line bg-white px-2.5 py-1.5 text-[10.5px] font-medium text-body">
             Last 7 days
           </span>
           <span className="hidden items-center gap-1.5 rounded-lg border border-good/25 bg-good/8 px-2.5 py-1.5 text-[10.5px] font-medium text-good sm:inline-flex">
@@ -428,19 +429,20 @@ export function AdsDashboard() {
         </div>
 
         {/* chart + audience */}
-        <div className="grid gap-4 lg:grid-cols-[1fr_290px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
           <LiveChart active={inView} />
           <AudiencePanel active={inView} />
         </div>
 
         {/* campaigns + creatives */}
-        <div className="grid gap-4 lg:grid-cols-[1fr_220px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_220px]">
           <CampaignTable active={inView} />
           <div className="space-y-2">
-            <div className="text-[10.5px] font-medium uppercase tracking-[0.12em] text-faint">
+            <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">
               Creative previews
             </div>
             <CreativeStrip />
+            <div className="text-[9.5px] leading-snug text-faint">3 hooks per ad set · rotated weekly</div>
           </div>
         </div>
 
