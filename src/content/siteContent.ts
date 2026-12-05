@@ -41,10 +41,10 @@ export const site = {
      "being set up" note and visitors use the inquiry form instead.
   ------------------------------------------------------------------ */
   contact: {
-    whatsappNumber: "",
-    whatsappDisplay: "https://wa.me/923297409057",
-    email: "",
-    emailDisplay: "Email",
+    whatsappNumber: "923297409057",
+    whatsappDisplay: "+923297409057",
+    email: "aliumer.labs@gmail.com",
+    emailDisplay: "aliumer.labs@gmail.com",
     location: "Pakistan — working with clients worldwide",
     responseNote: "I aim to reply within one business day.",
     pendingNote:
