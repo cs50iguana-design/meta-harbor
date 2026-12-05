@@ -99,7 +99,7 @@ function SearchSim() {
             <span className="ml-0.5 inline-block h-3.5 w-[2px] translate-y-[3px] animate-pulse-dot bg-accent" aria-hidden="true" />
           </span>
           <span className="rounded-md border border-line px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-faint">
-            simulated
+            sample
           </span>
         </div>
         <div className="mt-3 flex items-center justify-between px-1">
@@ -324,7 +324,7 @@ export function YouTubeSeo() {
               <h3 className="font-display text-lg font-semibold text-frost">What this looks like in practice</h3>
               <ul className="mt-4 space-y-3.5">
                 {[
-                  "Topic and content research before a video is planned — built around real search behavior.",
+                  "Topic and content research before a video is planned — built around real search behaviour.",
                   "Titles and descriptions written for both the algorithm and the human reading them.",
                   "Competitor channel analysis to find the gaps your content can own.",
                   "A content strategy focused on discoverability — not just uploading and hoping.",

@@ -41,11 +41,11 @@ export const site = {
      "being set up" note and visitors use the inquiry form instead.
   ------------------------------------------------------------------ */
   contact: {
-    whatsappNumber: "923297409057",
-    whatsappDisplay: "+923297409057",
-    email: "aliumer.labs@gmail.com",
-    emailDisplay: "aliumer.labs@gmail.com",
-    location: "Pakistan — working with clients worldwide",
+    whatsappNumber: "",
+    whatsappDisplay: "WhatsApp",
+    email: "",
+    emailDisplay: "Email",
+    location: "Based in Pakistan. Working with businesses worldwide.",
     responseNote: "I aim to reply within one business day.",
     pendingNote:
       "WhatsApp and email links are being set up — please use the inquiry form for now.",
@@ -87,7 +87,7 @@ export const site = {
       "Research-driven",
       "Transparent reporting",
     ],
-    heroCardNote: "Illustrative demo",
+    heroCardNote: "Sample data",
   },
 
   /* ------------------------------------------------------------------
@@ -97,7 +97,7 @@ export const site = {
     eyebrow: "Services",
     heading: "Three disciplines. One standard.",
     intro:
-      "Meta Harbor is a one-person practice — every service is delivered personally, with AI-assisted research behind the strategy.",
+      "Every service runs through the same research-first, weekly-reported process.",
     metaAds: {
       badge: "Flagship Service",
       title: "Meta Ads Management",
@@ -108,7 +108,7 @@ export const site = {
         "Campaign strategy & planning",
         "Audience & geographic research",
         "Competitor ad research",
-        "Monitoring & optimization",
+        "Monitoring & optimisation",
         "Budget allocation & analysis",
       ],
       ctaLabel: "Explore the flagship",
@@ -116,12 +116,12 @@ export const site = {
     youtubeSeo: {
       title: "YouTube SEO",
       description:
-        "Making your channel and videos easier to find — keyword research, optimized titles and descriptions, and content strategy that supports discoverability.",
+        "Making your channel and videos easier to find — keyword research, optimised titles and descriptions, and content strategy that supports discoverability.",
       features: [
         "Channel & video SEO",
         "Keyword research",
         "Competitor channel analysis",
-        "Title & description optimization",
+        "Title & description optimisation",
       ],
       ctaLabel: "See the approach",
     },
@@ -146,7 +146,7 @@ export const site = {
     eyebrow: "Flagship Service",
     heading: "Meta Ads, managed end-to-end",
     intro:
-      "From the first conversation to the weekly report — one structured workflow, applied to every campaign.",
+      "Interactive performance dashboard. Explore how campaign metrics, audience insights and performance reports are organised and analysed.",
     includedLabel: "What's included",
     included: [
       "Facebook & Instagram Ads management",
@@ -157,13 +157,13 @@ export const site = {
       "Audience demographics research",
       "Geographic targeting research",
       "Competitor advertising research",
-      "Campaign monitoring & optimization",
+      "Campaign monitoring & optimisation",
       "Budget allocation & performance analysis",
       "Weekly performance reporting",
     ],
     processStripLabel: "The six-step workflow",
     processStripNote: "See the full workflow below",
-    dashboardBadge: "Illustrative demonstration — fictional data",
+    dashboardBadge: "Sample data",
   },
 
   /* ------------------------------------------------------------------
@@ -171,9 +171,9 @@ export const site = {
   ------------------------------------------------------------------ */
   beforeAfter: {
     eyebrow: "Campaign Visualization",
-    heading: "Structure changes everything",
+    heading: "Campaign Performance Comparison",
     intro:
-      "An interactive illustration of what structured campaign management looks like. Drag the divider to compare.",
+      "Explore a sample comparison of campaign performance, advertising costs and conversion metrics.",
     beforeLabel: "Before — unmanaged",
     afterLabel: "After — structured & monitored",
     beforePoints: [
@@ -190,7 +190,7 @@ export const site = {
       "Pixel & events verified",
       "Budgets allocated by performance",
       "Creative direction per placement",
-      "Monitored & optimized weekly",
+      "Monitored & optimised weekly",
     ],
     beforeKpis: [
       { label: "CTR", value: "0.9%", dir: "down" },
@@ -215,7 +215,7 @@ export const site = {
       },
     ],
     caption:
-      "Illustrative comparison — all metrics are fictional demonstration values, not client results.",
+      "Figures are illustrative — not client results.",
   },
 
   /* ------------------------------------------------------------------
@@ -238,7 +238,7 @@ export const site = {
       },
       {
         title: "Audience insights",
-        desc: "Demographics, behavior, geography",
+        desc: "Demographics, behaviour, geography",
       },
       {
         title: "Campaign data",
@@ -268,7 +268,7 @@ export const site = {
       "Data analysis & reporting",
     ],
     disclaimer:
-      "AI here means faster, broader research and cleaner analysis — not automated decisions. It does not guarantee business results. Strategy, judgment, and execution stay human.",
+      "AI-powered research. Human-led strategy. We use AI to accelerate research, uncover opportunities and analyse campaign data. Every strategic decision and execution is guided by human expertise.",
   },
 
   /* ------------------------------------------------------------------
@@ -278,14 +278,14 @@ export const site = {
     eyebrow: "YouTube SEO",
     heading: "Easier to find. Easier to choose.",
     intro:
-      "Search behavior decides which videos get watched. YouTube SEO aligns your titles, descriptions, and topics with what your audience is actually searching for.",
-    simNote: "Simulated interface — rankings can never be guaranteed.",
+      "Explore our YouTube SEO workflow, from keyword research and optimisation to search visibility tracking.",
+    simNote: "Sample data",
     searchQueries: [
       "how to run facebook ads",
       "youtube seo checklist",
       "reels editing tips",
     ],
-    resultsHeading: "Simulated search results",
+    resultsHeading: "Sample search results",
     keywordsHeading: "Keyword research",
     keywords: [
       { term: "how to run facebook ads", volume: "22k", pct: 100 },
@@ -300,7 +300,7 @@ export const site = {
       { channel: "Competitor B", subs: "86k", avgViews: "9.7k", gap: "shorts only" },
       { channel: "Competitor C", subs: "41k", avgViews: "6.3k", gap: "no SEO titles" },
     ],
-    checklistHeading: "Optimization checklist",
+    checklistHeading: "Optimisation checklist",
     checklist: [
       "Keyword-rich titles",
       "Descriptions & tags",
@@ -308,7 +308,7 @@ export const site = {
       "Custom thumbnails",
       "End screens & cards",
     ],
-    scoreLabel: "Optimization score",
+    scoreLabel: "Optimisation score",
   },
 
   /* ------------------------------------------------------------------
@@ -318,9 +318,9 @@ export const site = {
   ------------------------------------------------------------------ */
   showcase: {
     eyebrow: "Creative Production",
-    heading: "Short-form video, built to stop the scroll",
+    heading: "Creative Studio",
     intro:
-      "Vertical video done deliberately — clean cuts, considered pacing, and creative direction made for Reels placements.",
+      "Discover examples of our approach to short-form video editing, advertising creatives and brand storytelling.",
     features: [
       "Instagram & Facebook Reels editing",
       "Short promotional videos",
@@ -329,7 +329,7 @@ export const site = {
       "AI-assisted production & enhancement",
     ],
     note:
-      "Placeholder concept reels shown — client work replaces these in one file edit.",
+      "Sample reels produced in-house — concept work from the Creative Studio.",
     videos: [
       {
         id: "brand",
@@ -404,7 +404,7 @@ export const site = {
           "Ads Manager setup, tracking verification, and creative builds — structured for clean measurement.",
       },
       {
-        title: "Monitor & optimize",
+        title: "Monitor & optimise",
         description:
           "Regular monitoring with deliberate iterations — budget shifts, creative tests, audience refinements.",
       },
@@ -414,7 +414,7 @@ export const site = {
           "A clear weekly report with observations and recommended next steps — no jargon, no vanity metrics.",
       },
     ],
-    loopNote: "Then it repeats — optimize, iterate, improve.",
+    loopNote: "Then it repeats — optimise, iterate, improve.",
   },
 
   /* ------------------------------------------------------------------
@@ -435,7 +435,7 @@ export const site = {
       "Recommendations & next steps",
     ],
     note: "Conversions are reported where tracking is configured on your end — I help set that up.",
-    reportBadge: "Illustrative sample",
+    reportBadge: "Sample data",
   },
 
   /* ------------------------------------------------------------------
@@ -447,15 +447,15 @@ export const site = {
     paragraphs: [
       "Meta Harbor is run by me, Ali Umer. It is not an agency — there is no account manager, no layers, and no hand-offs. The person you talk to is the person doing the work.",
       "I combine hands-on Meta Ads management with an AI-assisted research workflow. That means broader competitor research, faster market analysis, and cleaner reporting — without agency overhead.",
-      "The trade-off is honest: an independent practice is judged by the quality of its process, and that is exactly what this website shows you.",
+      "Meta Ads management is the flagship service — YouTube SEO and short-form creative support it, so campaigns, content, and analysis reinforce each other.",
     ],
-    honestTitle: "An honest note",
+    honestTitle: "A strategic partner for measurable growth",
     honestBody:
-      "Meta Harbor is a new, independent practice. You will not find borrowed portfolios or inflated claims here — the dashboards on this site are clearly labeled demonstrations of the working method. Results depend on your offer, market, and budget; what I commit to is transparent process and honest weekly reporting.",
+      "Meta Harbor combines advertising strategy, creative production and performance analysis to help businesses make smarter marketing decisions. Every campaign is approached with a clear strategy, transparent communication and structured performance reporting.",
     modelChips: [
       "Direct collaboration",
       "No agency overhead",
-      "AI-assisted research",
+      "AI-powered research",
     ],
   },
 
@@ -464,9 +464,9 @@ export const site = {
   ------------------------------------------------------------------ */
   contactSection: {
     eyebrow: "Contact",
-    heading: "Let's talk about your advertising",
+    heading: "Let's discuss your next campaign",
     intro:
-      "Tell me about your business and what you want advertising to do for it — a short note is enough to start.",
+      "Get in touch directly through WhatsApp or email, and let's explore how Meta Harbor can support your business.",
     interests: [
       "Meta Ads Management",
       "YouTube SEO",
@@ -489,7 +489,7 @@ export const site = {
   ------------------------------------------------------------------ */
   footer: {
     honestyNote:
-      "All dashboards, metrics, and rankings on this website are illustrative demonstrations of the working process — not client results or performance guarantees.",
+      "Transparency notice: Dashboard figures and campaign examples are illustrative demonstrations. Actual advertising performance varies according to business objectives, market conditions, audience, creative and budget.",
     rights: "Meta Harbor",
   },
 };

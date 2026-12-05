@@ -16,7 +16,7 @@ function BeforePanel() {
         <span className="rounded-full border border-bad/25 bg-bad/8 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-bad">
           {d.beforeLabel}
         </span>
-        <span className="text-[10px] text-faint">illustrative</span>
+        <span className="text-[10px] text-faint">sample</span>
       </div>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_auto]">
@@ -240,7 +240,7 @@ export function BeforeAfter() {
             <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-ink/85 px-3.5 py-1.5 text-[11px] font-medium text-mist backdrop-blur-md">
               <IconZap className="h-3 w-3 text-accent" />
               CTR 0.9% → 2.3% · CPC $1.84 → $1.06
-              <span className="text-faint">| fictional demo</span>
+              <span className="text-faint">| sample data</span>
             </span>
           </div>
         </div>
@@ -248,7 +248,7 @@ export function BeforeAfter() {
 
       <Reveal delay={0.12}>
         <div className="mt-5 flex flex-col items-center gap-2">
-          <DemoBadge label="Illustrative comparison" tone="cyan" />
+          <DemoBadge label="Sample comparison" tone="cyan" />
           <p className="text-center text-[12px] leading-relaxed text-faint">{d.caption}</p>
         </div>
       </Reveal>
