@@ -42,7 +42,7 @@ export const site = {
   ------------------------------------------------------------------ */
   contact: {
     whatsappNumber: "",
-    whatsappDisplay: "WhatsApp",
+    whatsappDisplay: "https://wa.me/923297409057",
     email: "",
     emailDisplay: "Email",
     location: "Pakistan — working with clients worldwide",
