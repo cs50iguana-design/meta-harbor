@@ -299,7 +299,7 @@ function CampaignTable({ active }: { active: boolean }) {
               >
                 <td className="px-4 py-2.5 font-medium text-frost/90">{c.name}</td>
                 <td className="px-3 py-2.5">
-                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusStyle[c.status]}">
+                  <span className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold ${statusStyle[c.status]}`}>
                     {c.status === "Learning" && <span className="h-1 w-1 rounded-full bg-warn animate-pulse-dot" />}
                     {c.status}
                   </span>
