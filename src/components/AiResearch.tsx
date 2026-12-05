@@ -45,20 +45,20 @@ function FlowSvg({ active }: { active: boolean }) {
 
   const path = (d: string, i: number, delay: number) => (
     <g key={i}>
-      <path d={d} fill="none" stroke="rgba(148,163,184,0.18)" strokeWidth="1.4" />
+      <path d={d} fill="none" stroke="rgba(15,23,42,0.1)" strokeWidth="1.4" />
       <motion.path
         d={d}
         fill="none"
-        stroke="#22d3ee"
+        stroke="#1d4ed8"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeDasharray="5 9"
         initial={reduce ? undefined : { pathLength: 0, opacity: 0 }}
-        animate={active ? { pathLength: 1, opacity: 0.85 } : {}}
+        animate={active ? { pathLength: 1, opacity: 0.7 } : {}}
         transition={{ duration: 1.4, delay, ease: [0.22, 1, 0.36, 1] }}
       />
       {!reduce && active && (
-        <circle r="3" fill="#67e8f9">
+        <circle r="3" fill="#0891b2">
           <animateMotion dur="3.2s" begin={`${delay}s`} repeatCount="indefinite" path={d} />
         </circle>
       )}
@@ -85,9 +85,7 @@ export function AiResearch() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="ai-research" className="relative overflow-hidden py-24 sm:py-32">
-      <div className="pointer-events-none absolute -left-40 top-1/3 h-[420px] w-[420px] rounded-full bg-[#155E9E]/10 blur-[130px]" aria-hidden="true" />
-
+    <section id="ai-research" className="relative overflow-hidden bg-surface py-24 sm:py-32">
       <Container>
         <SectionHeading eyebrow={d.eyebrow} heading={d.heading} intro={d.intro} />
 
@@ -103,15 +101,15 @@ export function AiResearch() {
                     initial={reduce ? undefined : { opacity: 0, x: -22 }}
                     animate={inView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.6, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                    className="glass card-hover rounded-2xl px-4 py-3.5"
+                    className="card card-hover rounded-2xl px-4 py-3.5"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand">
                         {inputIcons[i]}
                       </span>
                       <div>
-                        <div className="text-[13px] font-semibold text-frost">{inp.title}</div>
-                        <div className="text-[11.5px] text-mist">{inp.desc}</div>
+                        <div className="text-[13px] font-semibold text-ink">{inp.title}</div>
+                        <div className="text-[11.5px] text-muted">{inp.desc}</div>
                       </div>
                     </div>
                   </motion.div>
@@ -121,18 +119,18 @@ export function AiResearch() {
               {/* hub */}
               <div className="relative flex items-center justify-center">
                 <div className="animate-float-soft relative">
-                  <span className="animate-ping-ring absolute inset-0 rounded-[2rem] border border-accent/40" aria-hidden="true" />
-                  <div className="glass-strong relative flex w-64 flex-col items-center rounded-[2rem] px-7 py-8 text-center shadow-[0_0_70px_-10px_rgba(34,211,238,0.35)]">
-                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/40 bg-accent/12 text-accent">
+                  <span className="animate-ping-ring absolute inset-0 rounded-[2rem] border border-brand/25" aria-hidden="true" />
+                  <div className="card relative flex w-64 flex-col items-center rounded-[2rem] px-7 py-8 text-center shadow-[0_20px_60px_-24px_rgba(29,78,216,0.4)]">
+                    <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-brand text-white shadow-[0_10px_26px_-10px_rgba(29,78,216,0.7)]">
                       <IconBrain className="h-7 w-7" />
                     </span>
-                    <div className="mt-4 font-display text-[15px] font-semibold text-frost">{d.hubLabel}</div>
-                    <div className="mt-1.5 text-[11.5px] leading-relaxed text-mist">
+                    <div className="mt-4 font-display text-[15px] font-semibold text-ink">{d.hubLabel}</div>
+                    <div className="mt-1.5 text-[11.5px] leading-relaxed text-muted">
                       research &amp; data become structured decisions
                     </div>
                     <div className="mt-4 flex items-center gap-1.5">
                       {[0, 1, 2].map((i) => (
-                        <span key={i} className="h-1.5 w-1.5 rounded-full bg-accent/70 animate-pulse-dot" style={{ animationDelay: `${i * 0.3}s` }} />
+                        <span key={i} className="h-1.5 w-1.5 rounded-full bg-brand/70 animate-pulse-dot" style={{ animationDelay: `${i * 0.3}s` }} />
                       ))}
                     </div>
                   </div>
@@ -147,15 +145,15 @@ export function AiResearch() {
                     initial={reduce ? undefined : { opacity: 0, x: 22 }}
                     animate={inView ? { opacity: 1, x: 0 } : {}}
                     transition={{ duration: 0.6, delay: 0.6 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                    className="card-hover rounded-2xl border border-accent/20 bg-accent/[0.045] px-4 py-3.5"
+                    className="card-hover rounded-2xl border border-brand/20 bg-brand-tint px-4 py-3.5"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/12 text-accent">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand/30 bg-white text-brand">
                         {outputIcons[i]}
                       </span>
                       <div>
-                        <div className="text-[13px] font-semibold text-frost">{out.title}</div>
-                        <div className="text-[11.5px] text-mist">{out.desc}</div>
+                        <div className="text-[13px] font-semibold text-ink">{out.title}</div>
+                        <div className="text-[11.5px] text-muted">{out.desc}</div>
                       </div>
                     </div>
                   </motion.div>
@@ -169,36 +167,36 @@ export function AiResearch() {
           <div className="relative z-10 space-y-3 lg:hidden">
             {d.inputs.map((inp, i) => (
               <Reveal key={inp.title} delay={i * 0.06}>
-                <div className="glass flex items-center gap-3 rounded-2xl px-4 py-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
+                <div className="card flex items-center gap-3 rounded-2xl px-4 py-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand">
                     {inputIcons[i]}
                   </span>
                   <div>
-                    <div className="text-[13px] font-semibold text-frost">{inp.title}</div>
-                    <div className="text-[11.5px] text-mist">{inp.desc}</div>
+                    <div className="text-[13px] font-semibold text-ink">{inp.title}</div>
+                    <div className="text-[11.5px] text-muted">{inp.desc}</div>
                   </div>
                 </div>
               </Reveal>
             ))}
             <Reveal>
               <div className="relative my-5 flex justify-center">
-                <div className="glass-strong flex w-60 flex-col items-center rounded-[1.6rem] px-6 py-6 text-center shadow-[0_0_50px_-10px_rgba(34,211,238,0.3)]">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-accent/40 bg-accent/12 text-accent">
+                <div className="card flex w-60 flex-col items-center rounded-[1.6rem] px-6 py-6 text-center shadow-[0_16px_44px_-20px_rgba(29,78,216,0.45)]">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
                     <IconBrain className="h-6 w-6" />
                   </span>
-                  <div className="mt-3 font-display text-[14px] font-semibold text-frost">{d.hubLabel}</div>
+                  <div className="mt-3 font-display text-[14px] font-semibold text-ink">{d.hubLabel}</div>
                 </div>
               </div>
             </Reveal>
             {d.outputs.map((out, i) => (
               <Reveal key={out.title} delay={i * 0.06}>
-                <div className="flex items-center gap-3 rounded-2xl border border-accent/20 bg-accent/[0.045] px-4 py-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-accent/30 bg-accent/12 text-accent">
+                <div className="card flex items-center gap-3 rounded-2xl border-brand/20 bg-brand-tint px-4 py-3.5">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-brand/30 bg-white text-brand">
                     {outputIcons[i]}
                   </span>
                   <div>
-                    <div className="text-[13px] font-semibold text-frost">{out.title}</div>
-                    <div className="text-[11.5px] text-mist">{out.desc}</div>
+                    <div className="text-[13px] font-semibold text-ink">{out.title}</div>
+                    <div className="text-[11.5px] text-muted">{out.desc}</div>
                   </div>
                 </div>
               </Reveal>
@@ -212,7 +210,7 @@ export function AiResearch() {
             {d.uses.map((u) => (
               <span
                 key={u}
-                className="rounded-full border border-line bg-white/[0.025] px-4 py-2 text-[12px] text-mist transition-colors duration-300 hover:border-accent/40 hover:text-frost"
+                className="card rounded-full px-4 py-2 text-[12px] font-medium text-body transition-colors duration-300 hover:border-brand/40 hover:text-ink"
               >
                 {u}
               </span>
@@ -221,9 +219,9 @@ export function AiResearch() {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <div className="mx-auto mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-warn/20 bg-warn/[0.04] px-5 py-4">
-            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-warn/15 text-[11px] font-bold text-warn">i</span>
-            <p className="text-[12.5px] leading-relaxed text-mist">{d.disclaimer}</p>
+          <div className="mx-auto mt-8 flex max-w-2xl items-start gap-3 rounded-2xl border border-brand/20 bg-brand-tint px-5 py-4">
+            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand font-display text-[11px] font-bold text-white">i</span>
+            <p className="text-[12.5px] leading-relaxed text-body">{d.disclaimer}</p>
           </div>
         </Reveal>
       </Container>
