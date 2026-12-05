@@ -1,7 +1,7 @@
 /* ============================================================================
    DEMO DATA — every number the on-screen dashboards display.
    These are FICTIONAL values chosen to look realistic on purpose.
-   The UI labels them "illustrative demonstration — fictional data".
+   The UI labels them "Sample data".
    You normally never need to touch this file.
 ============================================================================ */
 
@@ -36,10 +36,10 @@ export const demoSeriesBase: number[] = [
 export const demoSeriesNext: number[] = [95, 90, 98, 94, 101, 97, 105];
 
 export const demoAudience = [
-  { label: "25–34", pct: 42, color: "#22d3ee" },
-  { label: "35–44", pct: 27, color: "#0ea5c9" },
-  { label: "18–24", pct: 18, color: "#155E9E" },
-  { label: "45+", pct: 13, color: "#3b556e" },
+  { label: "25–34", pct: 42, color: "#1d4ed8" },
+  { label: "35–44", pct: 27, color: "#0891b2" },
+  { label: "18–24", pct: 18, color: "#60a5fa" },
+  { label: "45+", pct: 13, color: "#cbd5e1" },
 ] as const;
 
 export const demoLocations = [
@@ -60,9 +60,9 @@ export const demoCampaigns = [
 ] as const;
 
 export const demoCreatives = [
-  { label: "Hook A · Reel 9:16", from: "#0e7490", to: "#22d3ee" },
-  { label: "Hook B · Static 1:1", from: "#155E9E", to: "#38bdf8" },
-  { label: "Hook C · Story 9:16", from: "#0f172a", to: "#155E9E" },
+  { label: "Reel · 9:16", from: "#173fa6", to: "#1d4ed8" },
+  { label: "Static · 1:1", from: "#0e7490", to: "#0891b2" },
+  { label: "Story · 9:16", from: "#0f172a", to: "#173fa6" },
 ] as const;
 
 export const demoFlow = [

@@ -47,19 +47,19 @@ export function SectionHeading({
   return (
     <div className={`max-w-2xl ${alignCls} mb-14`}>
       <Reveal>
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/8 px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.16em] text-accent">
-          <span className="h-1.5 w-1.5 rounded-full bg-accent animate-pulse-dot" />
+        <span className="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand-tint px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-brand">
+          <span className="h-1.5 w-1.5 rounded-full bg-brand animate-pulse-dot" />
           {eyebrow}
         </span>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-frost sm:text-4xl">
+        <h2 className="mt-5 font-display text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
           {heading}
         </h2>
       </Reveal>
       {intro ? (
         <Reveal delay={0.16}>
-          <p className="mt-4 text-[15px] leading-relaxed text-mist">{intro}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-body">{intro}</p>
         </Reveal>
       ) : null}
     </div>
@@ -67,11 +67,11 @@ export function SectionHeading({
 }
 
 /* ------------------------------------------------------------------- Badge */
-export function DemoBadge({ label, tone = "cyan" }: { label: string; tone?: "cyan" | "amber" }) {
+export function DemoBadge({ label, tone = "brand" }: { label: string; tone?: "brand" | "amber" }) {
   const cls =
-    tone === "cyan"
-      ? "border-accent/30 bg-accent/10 text-accent"
-      : "border-warn/30 bg-warn/10 text-warn";
+    tone === "brand"
+      ? "border-brand/25 bg-brand-tint text-brand"
+      : "border-warn/25 bg-[#fdf6ec] text-warn";
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] ${cls}`}
@@ -86,13 +86,15 @@ export function DemoBadge({ label, tone = "cyan" }: { label: string; tone?: "cya
 }
 
 /* --------------------------------------------------------------- Delta chip */
-export function Delta({ dir, children }: { dir: "up" | "down" | "flat"; children: React.ReactNode }) {
+export function Delta({ dir, good, children }: { dir: "up" | "down" | "flat"; good?: boolean; children: React.ReactNode }) {
   const tone =
     dir === "flat"
-      ? "text-faint bg-white/4"
-      : dir === "up"
+      ? "text-muted bg-surface border border-line"
+      : good
         ? "text-good bg-good/10"
-        : "text-bad bg-bad/10";
+        : dir === "up"
+          ? "text-good bg-good/10"
+          : "text-bad bg-bad/10";
   return (
     <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 text-[11px] font-semibold tabular-nums ${tone}`}>
       {dir === "up" ? "▲" : dir === "down" ? "▼" : "—"} {children}
