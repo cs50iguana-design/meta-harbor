@@ -131,7 +131,7 @@ function VideoStage({ index }: { index: number }) {
           onClick={togglePlay}
           aria-label={`${video.title} — ${video.subtitle}`}
         />
-      )}
+      )
 
       {/* gradient scrims */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/70 to-transparent" aria-hidden="true" />
@@ -140,7 +140,7 @@ function VideoStage({ index }: { index: number }) {
       {/* loading spinner */}
       {loading && !isYouTube(video.src) && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-white/15 border-t-accent" />
+          <span className="h-10 w-10 animate-spin rounded-full border-[3px] border-white/15 border-t-cyan" />
         </div>
       )}
 
@@ -166,14 +166,14 @@ function VideoStage({ index }: { index: number }) {
 
           {/* top row: tag + mute */}
           <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 pt-12">
-            <span className="rounded-full border border-white/20 bg-ink/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-frost/90 backdrop-blur-md">
+            <span className="rounded-full border border-white/20 bg-ink/50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/90 backdrop-blur-md">
               {video.tag}
             </span>
             <button
               type="button"
               onClick={toggleMute}
               aria-label={muted ? "Unmute video" : "Mute video"}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-ink/50 text-frost/90 backdrop-blur-md transition-transform hover:scale-105"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-ink/50 text-white/90 backdrop-blur-md transition-transform hover:scale-105"
             >
               {muted ? <IconVolumeOff className="h-4 w-4" /> : <IconVolume className="h-4 w-4" />}
             </button>
@@ -196,7 +196,7 @@ function VideoStage({ index }: { index: number }) {
             <button
               type="button"
               aria-label="Seek video"
-              className="mt-3 block h-4 w-full cursor-pointer"
+              className="mt-2 block h-6 w-full cursor-pointer"
               onClick={(e) => {
                 const v = ref.current;
                 if (!v || !v.duration) return;
@@ -206,7 +206,7 @@ function VideoStage({ index }: { index: number }) {
             >
               <span className="block h-[3px] w-full overflow-hidden rounded-full bg-white/25">
                 <span
-                  className="block h-full rounded-full bg-accent transition-[width] duration-200"
+                  className="block h-full rounded-full bg-cyan transition-[width] duration-200"
                   style={{ width: `${progress}%` }}
                 />
               </span>
@@ -239,11 +239,9 @@ export function PhoneShowcase() {
   };
 
   return (
-    <section id="creative" className="relative overflow-hidden py-24 sm:py-32">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/6 blur-[150px]" aria-hidden="true" />
-
+    <section id="creative" className="relative overflow-hidden bg-surface py-24 sm:py-32">
       <Container>
-        <div className="grid items-center gap-16 lg:grid-cols-2">
+        <div className="grid grid-cols-1 items-center gap-16 lg:grid-cols-2">
           {/* copy */}
           <div>
             <SectionHeading
@@ -255,9 +253,9 @@ export function PhoneShowcase() {
             <Reveal delay={0.15}>
               <ul className="-mt-6 space-y-3">
                 {d.features.map((f) => (
-                  <li key={f} className="flex items-center gap-3 text-[13.5px] text-mist">
-                    <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-lg bg-accent/12">
-                      <IconCheck className="h-3.5 w-3.5 text-accent" />
+                  <li key={f} className="flex items-center gap-3 text-[13.5px] text-body">
+                    <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-lg border border-line bg-white">
+                      <IconCheck className="h-3.5 w-3.5 text-brand" />
                     </span>
                     {f}
                   </li>
@@ -279,12 +277,12 @@ export function PhoneShowcase() {
                 onKeyDown={onKeyDown}
                 className="group relative"
               >
-                {/* prev / next (desktop hover) */}
+                {/* prev / next (desktop) */}
                 <button
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Previous video"
-                  className="absolute -left-[92px] top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-ink/80 text-mist backdrop-blur-md transition-all hover:border-accent/50 hover:text-accent sm:flex"
+                  className="card absolute -left-[92px] top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-all hover:border-brand/40 hover:text-brand sm:flex"
                 >
                   <IconChevronLeft className="h-5 w-5" />
                 </button>
@@ -292,17 +290,17 @@ export function PhoneShowcase() {
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Next video"
-                  className="absolute -right-[92px] top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-ink/80 text-mist backdrop-blur-md transition-all hover:border-accent/50 hover:text-accent sm:flex"
+                  className="card absolute -right-[92px] top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted transition-all hover:border-brand/40 hover:text-brand sm:flex"
                 >
                   <IconChevronRight className="h-5 w-5" />
                 </button>
 
                 {/* phone frame */}
-                <div className="relative w-[300px] rounded-[3.1rem] bg-gradient-to-b from-[#39424f] via-[#131a24] to-[#232d3b] p-[11px] shadow-[0_44px_110px_-30px_rgba(0,0,0,0.85)] sm:w-[324px]">
+                <div className="relative w-[268px] rounded-[3.1rem] bg-gradient-to-b from-[#4a5462] via-[#1a2230] to-[#2c3644] p-[11px] shadow-[0_44px_110px_-34px_rgba(15,23,42,0.55)] sm:w-[324px]">
                   {/* side buttons */}
-                  <span className="absolute -left-[2.5px] top-[130px] h-12 w-[3px] rounded-l-md bg-[#39424f]" aria-hidden="true" />
-                  <span className="absolute -left-[2.5px] top-[188px] h-12 w-[3px] rounded-l-md bg-[#39424f]" aria-hidden="true" />
-                  <span className="absolute -right-[2.5px] top-[160px] h-16 w-[3px] rounded-r-md bg-[#39424f]" aria-hidden="true" />
+                  <span className="absolute -left-[2.5px] top-[130px] h-12 w-[3px] rounded-l-md bg-[#4a5462]" aria-hidden="true" />
+                  <span className="absolute -left-[2.5px] top-[188px] h-12 w-[3px] rounded-l-md bg-[#4a5462]" aria-hidden="true" />
+                  <span className="absolute -right-[2.5px] top-[160px] h-16 w-[3px] rounded-r-md bg-[#4a5462]" aria-hidden="true" />
 
                   {/* screen */}
                   <div className="relative aspect-[9/19] overflow-hidden rounded-[2.55rem] bg-black">
@@ -325,7 +323,7 @@ export function PhoneShowcase() {
                     </div>
 
                     {/* screen sheen */}
-                    <div className="pointer-events-none absolute inset-0 z-20 rounded-[2.55rem] bg-gradient-to-tr from-transparent via-white/[0.025] to-white/[0.06]" aria-hidden="true" />
+                    <div className="pointer-events-none absolute inset-0 z-20 rounded-[2.55rem] bg-gradient-to-tr from-transparent via-white/[0.02] to-white/[0.05]" aria-hidden="true" />
                   </div>
                 </div>
 
@@ -335,18 +333,18 @@ export function PhoneShowcase() {
                     type="button"
                     onClick={() => go(-1)}
                     aria-label="Previous video"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-ink/80 text-mist active:bg-accent/15 active:text-accent"
+                    className="card flex h-10 w-10 items-center justify-center rounded-full text-muted active:border-brand/50 active:text-brand"
                   >
                     <IconChevronLeft className="h-5 w-5" />
                   </button>
-                  <span className="font-display text-[12px] tabular-nums text-mist">
+                  <span className="font-display text-[12px] tabular-nums text-muted">
                     {String(index + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                   </span>
                   <button
                     type="button"
                     onClick={() => go(1)}
                     aria-label="Next video"
-                    className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-ink/80 text-mist active:bg-accent/15 active:text-accent"
+                    className="card flex h-10 w-10 items-center justify-center rounded-full text-muted active:border-brand/50 active:text-brand"
                   >
                     <IconChevronRight className="h-5 w-5" />
                   </button>
@@ -365,8 +363,8 @@ export function PhoneShowcase() {
                     onClick={() => setIndex(i)}
                     className={`group relative h-[64px] w-[36px] shrink-0 overflow-hidden rounded-lg border transition-all duration-300 ${
                       i === index
-                        ? "border-accent/70 shadow-[0_0_18px_-4px_rgba(34,211,238,0.5)]"
-                        : "border-line opacity-55 hover:opacity-90"
+                        ? "border-brand shadow-[0_6px_18px_-6px_rgba(29,78,216,0.5)]"
+                        : "border-line opacity-60 hover:opacity-100"
                     }`}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
