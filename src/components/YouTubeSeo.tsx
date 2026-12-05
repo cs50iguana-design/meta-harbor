@@ -288,7 +288,8 @@ function SeoChecklist({ active }: { active: boolean }) {
   );
 }
 
-/* -------------------------------------------------------------- section */n
+/* -------------------------------------------------------------- section */
+
 export function YouTubeSeo() {
   const d = site.youtubeSeoDetail;
   const panelRef = useRef<HTMLDivElement>(null);
