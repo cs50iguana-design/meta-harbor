@@ -2,7 +2,7 @@
    META HARBOR — WEBSITE CONTENT FILE  (YOUR CONTROL PANEL)
    ----------------------------------------------------------------------------
    Everything you might want to change lives in this ONE file:
-   text, headlines, section headings, video links, contact details.
+   text, headlines, section headings and contact details.
 
    HOW TO EDIT (no coding needed):
    1. Change the text between the quote marks      "like this"
@@ -26,33 +26,21 @@ export const site = {
   brand: {
     name: "Meta Harbor",
     founder: "Ali Umer",
-    role: "Founder — Advertising & Creative",
-    tagline: "Marketing Strategy. Creative Execution. Measurable Growth.",
+    tagline: "Meta Ads · YouTube SEO · Short-form video",
   },
 
   /* ------------------------------------------------------------------
-     CONTACT — paste your real details here when ready.
+     CONTACT — your real details.
 
      whatsappNumber: international format, digits only.
-         Example: "923001234567"  (Pakistan) or "971501234567" (UAE)
-     email: your real email address.  Example: "ali@metaharbor.com"
-
-     While either is left empty (""), the site shows a polite
-     "being set up" note and visitors use the inquiry form instead.
+     email: your real email address.
   ------------------------------------------------------------------ */
   contact: {
     whatsappNumber: "923297409057",
-    whatsappDisplay: "+923297409057",
+    whatsappDisplay: "+92 329 7409057",
+    waPrefill: "Hi Ali, I want to talk about my marketing.",
     email: "aliumer.labs@gmail.com",
-    emailDisplay: "aliumer.labs@gmail.com",
-    location: "Based in Pakistan. Working with businesses worldwide.",
-    responseNote: "I aim to reply within one business day.",
-    pendingNote:
-      "WhatsApp and email links are being set up — please use the inquiry form for now.",
-
-    /* Optional: a form service URL (e.g. https://formspree.io/f/xxxxx).
-       Leave "" to use the built-in mail/WhatsApp handoff. */
-    formActionUrl: "",
+    responseNote: "I reply within one business day.",
   },
 
   /* ------------------------------------------------------------------
@@ -61,400 +49,164 @@ export const site = {
   nav: {
     links: [
       { label: "Services", href: "#services" },
-      { label: "Meta Ads", href: "#meta-ads" },
-      { label: "YouTube SEO", href: "#youtube-seo" },
-      { label: "Creative", href: "#creative" },
-      { label: "Process", href: "#process" },
+      { label: "Work", href: "#work" },
+      { label: "Reporting", href: "#reporting" },
       { label: "About", href: "#about" },
+      { label: "Contact", href: "#contact" },
     ],
-    ctaLabel: "Get in touch",
+    whatsappLabel: "WhatsApp",
   },
 
   /* ------------------------------------------------------------------
      HERO — the first screen visitors see
   ------------------------------------------------------------------ */
   hero: {
-    eyebrow: "Meta Ads · YouTube SEO · Short-Form Creative",
-    headline: "Turn Your Marketing Into Measurable Growth.",
-    /* The part of the headline shown in deep blue — keep the spelling
-       identical to the end of "headline" above. */
-    headlineAccent: "Measurable Growth.",
+    eyebrow: "Meta Ads · YouTube SEO · Short-form video",
+    headline: "Turn your marketing into ",
+    headlineAccent: "measurable growth.",
     subheadline:
-      "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence.",
+      "I plan and run Meta ad campaigns, YouTube SEO and short-form video for small businesses, with numbers you can actually check.",
     primaryCtaLabel: "Start a conversation",
-    secondaryCtaLabel: "See how I work",
-    principles: [
-      "Strategy first",
-      "Research-driven",
-      "Transparent reporting",
-    ],
-    heroCardNote: "Sample data",
+    secondaryCtaLabel: "See the services",
+    snapshot: {
+      title: "Campaign snapshot",
+      sub: "Last 8 weeks",
+      badge: "Demo data",
+      kpis: [
+        { label: "ROAS", value: "3.4x", delta: "12%", dir: "up" },
+        { label: "Cost / purchase", value: "$11.40", delta: "8%", dir: "down" },
+        { label: "Purchases", value: "168", delta: "21%", dir: "up" },
+      ],
+    },
   },
 
   /* ------------------------------------------------------------------
-     SERVICES — the three service cards (Meta Ads is the flagship)
+     SERVICES — the three services (Meta Ads is the flagship)
   ------------------------------------------------------------------ */
   services: {
     eyebrow: "Services",
-    heading: "Three disciplines. One standard.",
-    intro:
-      "Every service runs through the same research-first, weekly-reported process.",
-    metaAds: {
-      badge: "Flagship Service",
-      title: "Meta Ads Management",
+    heading: "Three services, end to end",
+    intro: "Meta Ads is the core. YouTube SEO and short-form video support it.",
+    flagshipBadge: "Main service",
+    flagship: {
+      title: "Meta Ads",
       description:
-        "Full-funnel Facebook and Instagram advertising — strategy, audience research, campaign builds, creative testing and weekly optimisation.",
+        "Campaign strategy, daily management and creative testing for Facebook and Instagram ads.",
       features: [
-        "Campaign strategy & planning",
-        "Audience & competitor research",
-        "Campaign setup & management",
-        "Creative testing & iteration",
-        "Performance monitoring",
-        "Reporting & optimisation",
+        "Strategy and campaign structure",
+        "Daily management and optimisation",
+        "Creative testing and weekly reporting",
       ],
-      ctaLabel: "Explore the flagship",
     },
-    youtubeSeo: {
+    youtube: {
       title: "YouTube SEO",
       description:
-        "Keyword research, video optimisation and channel strategy that make your content easier to find — and easier to choose.",
-      features: [
-        "Keyword research",
-        "Video optimisation",
-        "Titles & descriptions",
-        "Search visibility",
-        "Channel growth strategy",
-      ],
-      ctaLabel: "See the approach",
+        "Keyword research, video optimisation and titles that help your videos get found.",
     },
-    videoEditing: {
-      title: "Reels & Video Editing",
-      description:
-        "Short-form video built to stop the scroll — Reels, advertising creatives and social content with captions and visual storytelling.",
-      features: [
-        "Short-form video editing",
-        "Advertising creatives",
-        "Social media content",
-        "Captions & visual storytelling",
-      ],
-      ctaLabel: "Watch the samples",
+    video: {
+      title: "Reels & video editing",
+      description: "Short-form videos and ad creatives, edited for mobile feeds.",
     },
   },
 
   /* ------------------------------------------------------------------
-     META ADS FLAGSHIP SECTION — the deep-dive below the service cards
+     WORK — the two phone mockups (sample campaigns)
   ------------------------------------------------------------------ */
-  metaAdsDetail: {
-    eyebrow: "Flagship Service — Meta Ads",
-    heading: "Meta Ads, managed end-to-end",
-    intro:
-      "Interactive performance dashboard. Explore how campaign metrics, audience insights and performance reports are organised and analysed.",
-    includedLabel: "What's included",
-    included: [
-      "Facebook & Instagram Ads management",
-      "Campaign strategy & planning",
-      "Audience & competitor research",
-      "Geographic & demographic targeting",
-      "Creative testing & iteration",
-      "Budget allocation & performance analysis",
-      "Monitoring & weekly optimisation",
-      "Weekly performance reporting",
-    ],
-    processStripLabel: "The six-step workflow",
-    processStripNote: "See the full workflow below",
-    dashboardBadge: "Sample data",
+  work: {
+    eyebrow: "Work",
+    heading: "Sample campaigns",
+    intro: "Sample ads and short-form edits, built to show the format.",
+    ads: {
+      tabs: [
+        { id: "instagram", label: "Instagram" },
+        { id: "facebook", label: "Facebook" },
+        { id: "reels", label: "Reels" },
+      ],
+      captions: {
+        instagram: "Feed placement · Instagram",
+        facebook: "Feed placement · Facebook",
+        reels: "Reels placement",
+      },
+      sponsoredLabel: "Sponsored",
+    },
+    edits: {
+      caption: "Hover or swipe to watch the next clip",
+      tapNote: "Swipe inside the phone to browse the clips",
+    },
   },
 
   /* ------------------------------------------------------------------
-     BEFORE / AFTER — the interactive campaign comparison
+     WORKFLOW — the four-step strip
   ------------------------------------------------------------------ */
-  beforeAfter: {
-    eyebrow: "Campaign Comparison",
-    heading: "Campaign Performance Comparison",
-    intro:
-      "Explore a sample comparison of campaign performance, advertising costs and conversion metrics.",
-    beforeLabel: "Before — unmanaged",
-    afterLabel: "After — structured & monitored",
-    beforePoints: [
-      "Audience: everyone, 18–65+",
-      "One ad set for every objective",
-      "No conversion tracking",
-      "Budget spread thin",
-      "Creatives reused page posts",
-      "Reviewed once a month",
-    ],
-    afterPoints: [
-      "Audiences researched & segmented",
-      "Structure by campaign objective",
-      "Pixel & events verified",
-      "Budgets allocated by performance",
-      "Creative direction per placement",
-      "Monitored & optimised weekly",
-    ],
-    beforeKpis: [
-      { label: "CTR", value: "0.9%", dir: "down" },
-      { label: "CPC", value: "$1.84", dir: "up" },
-      { label: "Structure", value: "1 mixed", dir: "flat" },
-    ],
-    afterKpis: [
-      { label: "CTR", value: "2.3%", dir: "up" },
-      { label: "CPC", value: "$1.06", dir: "down" },
-      { label: "Structure", value: "3 focused", dir: "up" },
-    ],
-    beforeStatuses: [
-      { name: "ad set 1", note: "unreviewed · 12d" },
-      { name: "ad set 1 copy", note: "unreviewed · 12d" },
-      { name: "new ad set (2)", note: "unreviewed · 26d" },
-      { name: "test final FINAL", note: "unreviewed · 26d" },
-    ],
-    afterTree: [
-      {
-        campaign: "MH — Conversions",
-        adSets: ["Prospecting", "Retargeting", "Lookalike 1%"],
-      },
-    ],
-    caption:
-      "Figures are illustrative — not client results.",
-  },
-
-  /* ------------------------------------------------------------------
-     AI-ASSISTED RESEARCH — the animated workflow section
-  ------------------------------------------------------------------ */
-  aiResearch: {
-    eyebrow: "Research & Strategy",
-    heading: "Decisions informed by research, not guesswork",
-    intro:
-      "AI-assisted tools widen the lens — competitor research, market data, audience insights and campaign numbers become inputs for clearer strategy.",
-    hubLabel: "AI-assisted analysis",
-    inputs: [
-      {
-        title: "Business objectives",
-        desc: "Goals, offers, constraints, market",
-      },
-      {
-        title: "Competitor research",
-        desc: "Ads, angles, offers in your market",
-      },
-      {
-        title: "Audience insights",
-        desc: "Demographics, behaviour, geography",
-      },
-      {
-        title: "Campaign data",
-        desc: "Spend, results, learnings each week",
-      },
-    ],
-    outputs: [
-      {
-        title: "Advertising strategy",
-        desc: "Structure, budgets, targeting plan",
-      },
-      {
-        title: "Creative direction",
-        desc: "Angles, hooks, formats per placement",
-      },
-      {
-        title: "Reporting & next steps",
-        desc: "What worked, what to test next",
-      },
-    ],
-    uses: [
-      "Competitor research",
-      "Market research",
-      "Audience analysis",
-      "Content research",
-      "Strategy development",
-      "Data analysis & reporting",
-    ],
-    disclaimer:
-      "AI-powered research. Human-led strategy. We use AI to accelerate research, uncover opportunities and analyse campaign data. Every strategic decision and execution is guided by human expertise.",
-  },
-
-  /* ------------------------------------------------------------------
-     YOUTUBE SEO — the simulator section
-  ------------------------------------------------------------------ */
-  youtubeSeoDetail: {
-    eyebrow: "YouTube SEO",
-    heading: "Easier to find. Easier to choose.",
-    intro:
-      "Explore our YouTube SEO workflow, from keyword research and optimisation to search visibility tracking.",
-    simNote: "Sample data",
-    searchQueries: [
-      "how to run facebook ads",
-      "youtube seo checklist",
-      "reels editing tips",
-    ],
-    resultsHeading: "Sample search results",
-    keywordsHeading: "Keyword research",
-    keywords: [
-      { term: "how to run facebook ads", volume: "22k", pct: 100 },
-      { term: "meta ads tutorial", volume: "9.4k", pct: 43 },
-      { term: "youtube seo checklist", volume: "6.1k", pct: 28 },
-      { term: "reels editing tips", volume: "4.8k", pct: 22 },
-      { term: "ad creative ideas", volume: "3.9k", pct: 18 },
-    ],
-    competitorsHeading: "Competitor channels",
-    competitors: [
-      { channel: "Competitor A", subs: "128k", avgViews: "18.2k", gap: "No upload in 21 days" },
-      { channel: "Competitor B", subs: "86k", avgViews: "9.7k", gap: "Shorts only" },
-      { channel: "Competitor C", subs: "41k", avgViews: "6.3k", gap: "No SEO titles" },
-    ],
-    checklistHeading: "Optimisation checklist",
-    checklist: [
-      "Keyword-rich titles",
-      "Descriptions & tags",
-      "Chapters & timestamps",
-      "Custom thumbnails",
-      "End screens & cards",
-    ],
-    scoreLabel: "Optimisation score",
-  },
-
-  /* ------------------------------------------------------------------
-     CREATIVE SHOWCASE — the smartphone video section
-     Replace src/poster with your own video links any time.
-     YouTube embeds are also supported: set src to a full YouTube URL.
-  ------------------------------------------------------------------ */
-  showcase: {
-    eyebrow: "Creative Production",
-    heading: "Creative Studio",
-    intro:
-      "Discover examples of our approach to short-form video editing, advertising creatives and brand storytelling.",
-    features: [
-      "Instagram & Facebook Reels editing",
-      "Short promotional videos",
-      "Business advertising creatives",
-      "Editing your raw footage",
-      "AI-assisted production & enhancement",
-    ],
-    note:
-      "Sample reels produced in-house — concept work from the Creative Studio.",
-    videos: [
-      {
-        id: "brand",
-        title: "Brand Concept",
-        subtitle: "Motion typography · 9:16",
-        tag: "Concept",
-        src: "/videos/reel-01-brand.mp4",
-        poster: "/videos/reel-01-brand.jpg",
-      },
-      {
-        id: "retail",
-        title: "Summer Sale",
-        subtitle: "Retail promo · 9:16",
-        tag: "Promo",
-        src: "/videos/reel-02-retail.mp4",
-        poster: "/videos/reel-02-retail.jpg",
-      },
-      {
-        id: "cafe",
-        title: "Grand Opening",
-        subtitle: "Café launch · 9:16",
-        tag: "Promo",
-        src: "/videos/reel-03-cafe.mp4",
-        poster: "/videos/reel-03-cafe.jpg",
-      },
-      {
-        id: "fitness",
-        title: "Get Moving",
-        subtitle: "Fitness offer · 9:16",
-        tag: "Offer",
-        src: "/videos/reel-04-fitness.mp4",
-        poster: "/videos/reel-04-fitness.jpg",
-      },
-      {
-        id: "realestate",
-        title: "New Listing",
-        subtitle: "Real estate · 9:16",
-        tag: "Listing",
-        src: "/videos/reel-05-realestate.mp4",
-        poster: "/videos/reel-05-realestate.jpg",
-      },
-    ],
-  },
-
-  /* ------------------------------------------------------------------
-     PROCESS — the six-step workflow
-  ------------------------------------------------------------------ */
-  process: {
-    eyebrow: "The Workflow",
-    heading: "Six steps, every campaign",
-    intro:
-      "A repeatable working method — transparent at every stage, so you always know what is happening and why.",
+  workflow: {
+    eyebrow: "How it works",
+    heading: "From first chat to running ads",
+    intro: "The same four steps, every campaign.",
     steps: [
       {
-        title: "Understand the business",
+        title: "Your business",
         description:
-          "Your goals, product, market, and constraints — the campaign is built around the business, not the other way around.",
+          "A short chat about what you sell, who buys it and where you want it to go.",
       },
       {
-        title: "Research the market",
+        title: "Market research",
         description:
-          "Competitor advertising, audience demographics, and geography — researched with AI-assisted tools.",
+          "Audience, competitor and market research, assisted by AI tools.",
       },
       {
-        title: "Develop the strategy",
+        title: "Campaign design",
         description:
-          "Campaign structure, budget allocation, and targeting plan — written down before anything goes live.",
+          "Campaign structure, creatives and budgets — written down before anything goes live.",
       },
       {
-        title: "Build the campaigns",
-        description:
-          "Ads Manager setup, tracking verification, and creative builds — structured for clean measurement.",
-      },
-      {
-        title: "Monitor & optimise",
-        description:
-          "Regular monitoring with deliberate iterations — budget shifts, creative tests, audience refinements.",
-      },
-      {
-        title: "Report performance",
-        description:
-          "A clear weekly report with observations and recommended next steps — no jargon, no vanity metrics.",
+        title: "Ads running",
+        description: "Managed and optimised daily, with a clear report every week.",
+        liveLabel: "LIVE",
       },
     ],
-    loopNote: "Then it repeats — optimise, iterate, improve.",
   },
 
   /* ------------------------------------------------------------------
-     WEEKLY REPORTING
+     WHY META HARBOR — the About section
+  ------------------------------------------------------------------ */
+  why: {
+    eyebrow: "About",
+    heading: "Why Meta Harbor",
+    items: [
+      {
+        lead: "You talk to the person doing the work",
+        body: "No account managers, no hand-offs. Your questions get answered the same day.",
+      },
+      {
+        lead: "One clear report, every week",
+        body: "Spend, results and next steps in plain language, delivered every Friday.",
+      },
+      {
+        lead: "Three services, one focus",
+        body: "Meta Ads is the core. YouTube SEO and short-form video feed into it.",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------
+     REPORTING — the sample weekly dashboard
   ------------------------------------------------------------------ */
   reporting: {
-    eyebrow: "Weekly Reporting",
-    heading: "Every week, a clear picture",
-    intro:
-      "No waiting for month-end summaries. You receive a performance report every week, written to be understood.",
-    includes: [
-      "Campaign spending",
-      "Impressions & reach",
-      "Click-through rate",
-      "Cost per click",
-      "Conversions — where tracking is configured",
-      "Performance observations",
-      "Recommendations & next steps",
+    eyebrow: "Reporting",
+    heading: "What reporting looks like",
+    intro: "A sample of the weekly numbers every client gets.",
+    title: "Weekly performance",
+    sub: "Last 8 weeks",
+    badge: "Demo data",
+    kpis: [
+      { label: "Spend", value: "$1,910", delta: "on plan", dir: "flat" },
+      { label: "Revenue", value: "$6,480", delta: "17%", dir: "up" },
+      { label: "ROAS", value: "3.4x", delta: "12%", dir: "up" },
     ],
-    note: "Conversions are reported where tracking is configured on your end — I help set that up.",
-    reportBadge: "Sample data",
-  },
-
-  /* ------------------------------------------------------------------
-     ABOUT — you and the working model
-  ------------------------------------------------------------------ */
-  about: {
-    eyebrow: "About",
-    heading: "One person. Full ownership.",
-    paragraphs: [
-      "Meta Harbor is run by me, Ali Umer. It is not an agency — there is no account manager, no layers, and no hand-offs. The person you talk to is the person doing the work.",
-      "I combine hands-on Meta Ads management with an AI-assisted research workflow. That means broader competitor research, faster market analysis, and cleaner reporting — without agency overhead.",
-      "Meta Ads management is the flagship service — YouTube SEO and short-form creative support it, so campaigns, content, and analysis reinforce each other.",
-    ],
-    honestTitle: "A strategic partner for measurable growth",
-    honestBody:
-      "Meta Harbor combines advertising strategy, creative production and performance analysis to help businesses make smarter marketing decisions. Every campaign is approached with a clear strategy, transparent communication and structured performance reporting.",
-    modelChips: [
-      "Direct collaboration",
-      "No agency overhead",
-      "AI-powered research",
+    campaigns: [
+      { name: "MH · Conversions", status: "Active" },
+      { name: "MH · Retargeting", status: "Active" },
+      { name: "MH · Broad test", status: "Learning" },
     ],
   },
 
@@ -463,33 +215,31 @@ export const site = {
   ------------------------------------------------------------------ */
   contactSection: {
     eyebrow: "Contact",
-    heading: "Let's discuss your next campaign",
+    heading: "Start a conversation",
     intro:
-      "Get in touch directly through WhatsApp or email, and let's explore how Meta Harbor can support your business.",
-    interests: [
-      "Meta Ads Management",
-      "YouTube SEO",
-      "Short-form video editing",
-      "Not sure yet — let's talk",
-    ],
-    submitLabel: "Send message",
-    preparedNote:
-      "Your message is ready below. Contact links are being set up — copy it and send it from your email or WhatsApp app.",
-    copiedNote: "Copied — paste it anywhere.",
+      "Tell me what you sell and where you want to take it. I reply within one business day.",
     formNameLabel: "Your name",
-    formBusinessLabel: "Business name (optional)",
+    formBusinessLabel: "Business name",
+    formBusinessOptional: "(optional)",
     formEmailLabel: "Your email",
     formInterestLabel: "Interested in",
+    interests: [
+      "Meta Ads management",
+      "YouTube SEO",
+      "Short-form video editing",
+      "Not sure yet",
+    ],
     formMessageLabel: "What do you want advertising to do for your business?",
+    submitLabel: "Send message",
+    formNote: "Sends through WhatsApp or your email app, whichever you prefer.",
+    preparedNote: "Message ready — opening your email app with it pre-filled.",
   },
 
   /* ------------------------------------------------------------------
      FOOTER
   ------------------------------------------------------------------ */
   footer: {
-    honestyNote:
-      "Transparency notice: Dashboard figures and campaign examples are illustrative demonstrations. Actual advertising performance varies according to business objectives, market conditions, audience, creative and budget.",
-    rights: "Meta Harbor",
+    honestyNote: "Sample data shown throughout — not client results.",
   },
 };
 

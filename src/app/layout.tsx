@@ -1,18 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/siteContent";
 import { Providers } from "@/components/Providers";
 
+/* Inter is self-hosted at build time by Next.js (no runtime CDN). */
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const grotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-grotesk",
   display: "swap",
 });
 
@@ -23,21 +18,20 @@ export const metadata: Metadata = {
     template: `%s — ${site.brand.name}`,
   },
   description:
-    "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence. Meta Ads management, YouTube SEO and short-form video editing — an independent practice by Ali Umer.",
+    "Meta Ads management, YouTube SEO and short-form video editing for small businesses — an independent practice by Ali Umer, with numbers you can actually check.",
   keywords: [
     "Meta Ads Management",
     "Facebook Ads",
     "Instagram Ads",
     "YouTube SEO",
     "short-form video editing",
-    "AI-assisted marketing research",
     "Meta Harbor",
     "Ali Umer",
   ],
   openGraph: {
     title: `${site.brand.name} — ${site.brand.tagline}`,
     description:
-      "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence.",
+      "Meta Ads management, YouTube SEO and short-form video editing — an independent practice by Ali Umer.",
     type: "website",
     images: ["/og.jpg"],
   },
@@ -45,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.brand.name} — ${site.brand.tagline}`,
     description:
-      "Strategic advertising, creative content and performance-led marketing to help businesses reach the right audience and grow with confidence.",
+      "Meta Ads management, YouTube SEO and short-form video editing — an independent practice by Ali Umer.",
     images: ["/og.jpg"],
   },
 };
@@ -54,7 +48,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${grotesk.variable}`}>
+    <html lang="en" className={inter.variable}>
       <body>
         <Providers>{children}</Providers>
       </body>
