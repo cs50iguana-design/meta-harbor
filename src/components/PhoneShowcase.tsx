@@ -131,7 +131,7 @@ function VideoStage({ index }: { index: number }) {
           onClick={togglePlay}
           aria-label={`${video.title} — ${video.subtitle}`}
         />
-      )
+      )}
 
       {/* gradient scrims */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/70 to-transparent" aria-hidden="true" />

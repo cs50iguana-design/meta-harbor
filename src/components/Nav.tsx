@@ -35,7 +35,7 @@ export function Nav() {
           scrolled
             ? "border-b border-line bg-white/90 shadow-[0_1px_2px_rgba(15,23,42,0.04)] backdrop-blur-xl"
             : "border-b border-transparent bg-transparent"
-        }`
+        }`}
       >
         {!reduce && (
           <motion.div

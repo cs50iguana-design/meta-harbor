@@ -35,17 +35,17 @@ export function Process() {
 
   return (
     <section id="process" className="relative overflow-hidden py-24 sm:py-32">
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
+      <div className="grid-bg pointer-events-none absolute inset-0 opacity-70" aria-hidden="true" />
 
       <Container>
         <SectionHeading eyebrow={d.eyebrow} heading={d.heading} intro={d.intro} />
 
         <div ref={ref} className="relative mx-auto max-w-3xl">
           {/* rail */}
-          <div className="absolute bottom-4 left-[27px] top-2 w-px bg-white/8 sm:left-1/2" aria-hidden="true">
+          <div className="absolute bottom-4 left-[27px] top-2 w-px bg-[#e2e8f0] sm:left-1/2" aria-hidden="true">
             {!reduce && (
               <motion.div
-                className="h-full w-full origin-top bg-gradient-to-b from-accent via-accent to-accent/30"
+                className="h-full w-full origin-top bg-brand"
                 style={{ scaleY: lineScale }}
               />
             )}
@@ -57,9 +57,9 @@ export function Process() {
               return (
                 <li key={s.title} className="relative sm:grid sm:grid-cols-2 sm:gap-14">
                   {/* node */}
-                  <span className="absolute left-0 top-0 z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/30 bg-panel text-accent shadow-[0_0_30px_-8px_rgba(34,211,238,0.4)] sm:left-1/2 sm:-translate-x-1/2">
+                  <span className="absolute left-0 top-0 z-10 flex h-14 w-14 items-center justify-center rounded-2xl border border-brand/25 bg-white text-brand shadow-[0_10px_30px_-12px_rgba(29,78,216,0.45)] sm:left-1/2 sm:-translate-x-1/2">
                     {stepIcons[i]}
-                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-accent font-display text-[10px] font-bold text-[#041016]">
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand font-display text-[10px] font-bold text-white">
                       {i + 1}
                     </span>
                   </span>
@@ -70,15 +70,15 @@ export function Process() {
                     }`}
                   >
                     <div
-                      className={`glass card-hover rounded-2xl p-5 ${
+                      className={`card card-hover rounded-2xl p-5 ${
                         leftSide ? "sm:ml-auto" : ""
                       } max-w-md`}
                     >
-                      <h3 className="font-display text-[15.5px] font-semibold text-frost">
-                        <span className="mr-2 text-accent">0{i + 1}</span>
+                      <h3 className="font-display text-[15.5px] font-semibold text-ink">
+                        <span className="mr-2 font-display text-brand">0{i + 1}</span>
                         {s.title}
                       </h3>
-                      <p className="mt-2 text-[13px] leading-relaxed text-mist">{s.description}</p>
+                      <p className="mt-2 text-[13px] leading-relaxed text-body">{s.description}</p>
                     </div>
                   </Reveal>
                 </li>
@@ -89,7 +89,7 @@ export function Process() {
           {/* loop note */}
           <Reveal>
             <div className="mt-12 flex justify-center">
-              <span className="inline-flex items-center gap-2.5 rounded-full border border-accent/25 bg-accent/8 px-5 py-2.5 text-[12.5px] font-medium text-accent">
+              <span className="inline-flex items-center gap-2.5 rounded-full border border-brand/25 bg-brand-tint px-5 py-2.5 text-[12.5px] font-semibold text-brand">
                 <IconRefresh className="h-4 w-4" />
                 {d.loopNote}
               </span>

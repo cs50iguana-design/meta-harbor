@@ -84,40 +84,37 @@ export function Contact() {
   };
 
   const field =
-    "w-full rounded-xl border border-line bg-white/[0.025] px-4 py-3 text-[13.5px] text-frost placeholder:text-faint transition-colors focus:border-accent/50 focus:bg-white/[0.04] focus:outline-none";
+    "w-full rounded-xl border border-line bg-white px-4 py-3 text-[13.5px] text-ink placeholder:text-faint transition-colors focus:border-brand/60 focus:shadow-[0_0_0_3px_rgba(29,78,216,0.1)] focus:outline-none";
 
   return (
-    <section id="contact" className="relative overflow-hidden py-24 sm:py-32">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[860px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/7 blur-[150px]" aria-hidden="true" />
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
-
+    <section id="contact" className="relative overflow-hidden bg-surface py-24 sm:py-32">
       <Container className="relative">
         <SectionHeading eyebrow={d.eyebrow} heading={d.heading} intro={d.intro} />
 
-        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
           {/* contact channels */}
           <Reveal>
-            <div className="flex h-full flex-col gap-4">
+            <div className="flex h-full min-w-0 flex-col gap-4">
               <a
                 href={c.whatsappNumber ? `https://wa.me/${c.whatsappNumber}` : undefined}
                 target={c.whatsappNumber ? "_blank" : undefined}
                 rel="noopener noreferrer"
                 aria-disabled={!c.whatsappNumber}
-                className={`card-hover glass group flex items-center gap-4 rounded-2xl p-5 ${
-                  c.whatsappNumber ? "" : "cursor-default opacity-80"
+                className={`card card-hover group flex items-center gap-4 rounded-2xl p-5 ${
+                  c.whatsappNumber ? "" : "cursor-default opacity-70"
                 }`}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-good/30 bg-good/10 text-good">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-good/25 bg-good/8 text-good">
                   <IconWhatsapp className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-semibold text-frost">WhatsApp</span>
-                  <span className="mt-0.5 block truncate text-[12px] text-mist">
+                  <span className="block text-[14px] font-semibold text-ink">WhatsApp</span>
+                  <span className="mt-0.5 block truncate text-[12px] text-muted">
                     {c.whatsappNumber ? c.whatsappDisplay : "Being set up — use the form"}
                   </span>
                 </span>
                 {c.whatsappNumber ? (
-                  <IconSend className="h-4 w-4 text-faint transition-transform group-hover:translate-x-1" />
+                  <IconSend className="h-4 w-4 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
                 ) : (
                   <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-wider text-faint">soon</span>
                 )}
@@ -126,38 +123,38 @@ export function Contact() {
               <a
                 href={c.email ? `mailto:${c.email}` : undefined}
                 aria-disabled={!c.email}
-                className={`card-hover glass group flex items-center gap-4 rounded-2xl p-5 ${
-                  c.email ? "" : "cursor-default opacity-80"
+                className={`card card-hover group flex items-center gap-4 rounded-2xl p-5 ${
+                  c.email ? "" : "cursor-default opacity-70"
                 }`}
               >
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand-tint text-brand">
                   <IconMail className="h-5 w-5" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-[14px] font-semibold text-frost">Email</span>
-                  <span className="mt-0.5 block truncate text-[12px] text-mist">
+                  <span className="block text-[14px] font-semibold text-ink">Email</span>
+                  <span className="mt-0.5 block truncate text-[12px] text-muted">
                     {c.email ? c.email : "Being set up — use the form"}
                   </span>
                 </span>
                 {c.email ? (
-                  <IconSend className="h-4 w-4 text-faint transition-transform group-hover:translate-x-1" />
+                  <IconSend className="h-4 w-4 shrink-0 text-brand transition-transform group-hover:translate-x-1" />
                 ) : (
                   <span className="rounded-full border border-line px-2.5 py-1 text-[9.5px] font-semibold uppercase tracking-wider text-faint">soon</span>
                 )}
               </a>
 
-              <div className="glass flex items-center gap-4 rounded-2xl p-5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-white/[0.03] text-mist">
+              <div className="card flex items-center gap-4 rounded-2xl p-5">
+                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-muted">
                   <IconMapPin className="h-5 w-5" />
                 </span>
                 <span>
-                  <span className="block text-[14px] font-semibold text-frost">{c.location}</span>
-                  <span className="mt-0.5 block text-[12px] text-mist">{c.responseNote}</span>
+                  <span className="block text-[14px] font-semibold text-ink">{c.location}</span>
+                  <span className="mt-0.5 block text-[12px] text-muted">{c.responseNote}</span>
                 </span>
               </div>
 
               {!c.whatsappNumber && !c.email && (
-                <p className="rounded-xl border border-line bg-white/[0.02] px-4 py-3 text-[11.5px] leading-relaxed text-faint">
+                <p className="card rounded-xl px-4 py-3 text-[11.5px] leading-relaxed text-muted">
                   {c.pendingNote}
                 </p>
               )}
@@ -166,74 +163,72 @@ export function Contact() {
 
           {/* form */}
           <Reveal delay={0.1}>
-            <form onSubmit={onSubmit} className="glass-strong relative overflow-hidden rounded-3xl p-6 sm:p-8">
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent" aria-hidden="true" />
-
+            <form onSubmit={onSubmit} className="card relative min-w-0 overflow-hidden rounded-3xl p-6 shadow-[0_24px_70px_-34px_rgba(15,23,42,0.25)] sm:p-8">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="cf-name" className="mb-1.5 block text-[11.5px] font-medium text-mist">
-                    {d.formNameLabel} <span className="text-accent">*</span>
+                  <label htmlFor="cf-name" className="mb-1.5 block text-[11.5px] font-medium text-muted">
+                    {d.formNameLabel} <span className="text-brand">*</span>
                   </label>
                   <input id="cf-name" className={field} value={name} onChange={(e) => setName(e.target.value)} placeholder="Your name" autoComplete="name" required />
                 </div>
                 <div>
-                  <label htmlFor="cf-business" className="mb-1.5 block text-[11.5px] font-medium text-mist">
+                  <label htmlFor="cf-business" className="mb-1.5 block text-[11.5px] font-medium text-muted">
                     {d.formBusinessLabel}
                   </label>
                   <input id="cf-business" className={field} value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business name" autoComplete="organization" />
                 </div>
                 <div>
-                  <label htmlFor="cf-email" className="mb-1.5 block text-[11.5px] font-medium text-mist">
-                    {d.formEmailLabel} <span className="text-accent">*</span>
+                  <label htmlFor="cf-email" className="mb-1.5 block text-[11.5px] font-medium text-muted">
+                    {d.formEmailLabel} <span className="text-brand">*</span>
                   </label>
                   <input id="cf-email" type="email" className={field} value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" autoComplete="email" required />
                 </div>
                 <div>
-                  <label htmlFor="cf-interest" className="mb-1.5 block text-[11.5px] font-medium text-mist">
+                  <label htmlFor="cf-interest" className="mb-1.5 block text-[11.5px] font-medium text-muted">
                     {d.formInterestLabel}
                   </label>
                   <select id="cf-interest" className={`${field} appearance-none`} value={interest} onChange={(e) => setInterest(e.target.value)}>
                     {d.interests.map((o) => (
-                      <option key={o} value={o} className="bg-panel text-frost">
+                      <option key={o} value={o} className="bg-white text-ink">
                         {o}
                       </option>
                     ))}
                   </select>
                 </div>
                 <div className="sm:col-span-2">
-                  <label htmlFor="cf-message" className="mb-1.5 block text-[11.5px] font-medium text-mist">
-                    {d.formMessageLabel} <span className="text-accent">*</span>
+                  <label htmlFor="cf-message" className="mb-1.5 block text-[11.5px] font-medium text-muted">
+                    {d.formMessageLabel} <span className="text-brand">*</span>
                   </label>
                   <textarea id="cf-message" rows={4} className={`${field} resize-none`} value={message} onChange={(e) => setMessage(e.target.value)} placeholder="What do you want advertising to do for your business?" required />
                 </div>
               </div>
 
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <button type="submit" disabled={!valid} className={`btn-primary ${!valid ? "pointer-events-none opacity-45" : ""}`}>
+                <button type="submit" disabled={!valid} className={`btn-primary ${!valid ? "pointer-events-none opacity-55" : ""}`}>
                   {d.submitLabel}
                   <IconSend className="h-4 w-4" />
                 </button>
-                {!valid && <span className="text-[11.5px] text-faint">Name, a valid email, and a short message are needed.</span>}
+                {!valid && <span className="text-[11.5px] text-muted">Name, a valid email, and a short message are needed.</span>}
               </div>
 
               {/* prepared handoff */}
               {(status === "prepared" || status === "copied") && (
-                <div className="mt-5 rounded-2xl border border-accent/25 bg-accent/[0.05] p-4">
+                <div className="mt-5 rounded-2xl border border-brand/25 bg-brand-tint p-4">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="text-[12px] font-medium text-frost">{status === "copied" ? site.contactSection.copiedNote : site.contactSection.preparedNote}</span>
-                    <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-3.5 py-2 text-[11.5px] font-semibold text-accent transition-colors hover:bg-accent/20">
+                    <span className="text-[12px] font-medium text-ink">{status === "copied" ? site.contactSection.copiedNote : site.contactSection.preparedNote}</span>
+                    <button type="button" onClick={copy} className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-brand/40 bg-white px-3.5 py-2 text-[11.5px] font-semibold text-brand transition-colors hover:bg-brand hover:text-white">
                       <IconCopy className="h-3.5 w-3.5" />
                       {status === "copied" ? "Copied" : "Copy message"}
                     </button>
                   </div>
-                  <pre className="mt-3 max-h-36 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-ink/70 p-3.5 font-mono text-[11px] leading-relaxed text-mist">
+                  <pre className="mt-3 max-h-36 overflow-auto whitespace-pre-wrap rounded-xl border border-line bg-white p-3.5 font-mono text-[11px] leading-relaxed text-body">
                     {summary}
                   </pre>
                 </div>
               )}
 
               {status === "sent" && (
-                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-good/30 bg-good/8 p-4 text-[13px] text-good">
+                <div className="mt-5 flex items-center gap-3 rounded-2xl border border-good/30 bg-good/8 p-4 text-[13px] font-medium text-good">
                   <IconCheck className="h-4 w-4" />
                   Message ready — your email or WhatsApp app should have opened with it pre-filled.
                 </div>
