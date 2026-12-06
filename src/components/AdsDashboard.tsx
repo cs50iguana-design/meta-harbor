@@ -58,7 +58,8 @@ function KpiCard({
       .map((v, i) => {
         const x = (i / (pts.length - 1)) * w;
         const y = h - ((v - min) / range) * (h - 4) - 2;
-        return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
+        const cmd = i === 0 ? "M" : "L";
+        return `${cmd}${x.toFixed(1)},${y.toFixed(1)}`;
       })
       .join(" ");
   }, [kpi]);
@@ -112,11 +113,13 @@ function LiveChart({ active }: { active: boolean }) {
     const max = Math.max(...series) * 1.12;
     const px = (i: number) => PAD.l + (i / (n - 1)) * (W - PAD.l - PAD.r);
     const py = (v: number) => PAD.t + (1 - v / max) * (H - PAD.t - PAD.b);
-    const line = series.map((v, i) => `${i === 0 ? "M" : "L"}${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ");
+    const point = (i: number, v: number) => {
+      const cmd = i === 0 ? "M" : "L";
+      return `${cmd}${px(i).toFixed(1)},${py(v).toFixed(1)}`;
+    };
+    const line = series.map((v, i) => point(i, v)).join(" ");
     const area = `${line} L${px(n - 1).toFixed(1)},${H - PAD.b} L${PAD.l},${H - PAD.b} Z`;
-    const convLine = series
-      .map((v, i) => `${i === 0 ? "M" : "L"${px(i).toFixed(1)},${py(v * 0.2 + 200).toFixed(1)}`)
-      .join(" ");
+    const convLine = series.map((v, i) => point(i, v * 0.2 + 200)).join(" ");
     const xTicks = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => ({
       x: px(Math.round((i * (n - 1)) / 6)),
       label: d,
@@ -429,13 +432,13 @@ export function AdsDashboard() {
         </div>
 
         {/* chart + audience */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[inmax(0,1fr)_290px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_290px]">
           <LiveChart active={inView} />
           <AudiencePanel active={inView} />
         </div>
 
         {/* campaigns + creatives */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[inmax(0,1fr)_220px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_220px]">
           <CampaignTable active={inView} />
           <div className="space-y-2">
             <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">
