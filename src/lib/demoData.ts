@@ -27,13 +27,16 @@ export const demoKpis: DemoKpi[] = [
   { key: "conv", label: "Conversions", value: 47, prefix: "", suffix: "", delta: "+9.8%", dir: "up", good: true, spark: [8, 12, 10, 14, 13, 17, 16, 19, 21, 24] },
 ];
 
-/** Base series for the animated performance chart (impressions trend). */
+/** Base series for the animated performance chart (impressions trend).
+ *  Values are daily impressions in the low thousands — consistent with the
+ *  "48.6k impressions this week" KPI tile (sum of the last 7 points). */
 export const demoSeriesBase: number[] = [
-  38, 42, 40, 47, 44, 52, 49, 58, 54, 61, 57, 66, 62, 70, 67, 75, 71, 79, 74, 83, 79, 88, 84, 92,
+  3800, 4200, 4000, 4700, 4400, 5200, 4900, 5800, 5400, 6100, 5700, 6600, 6200, 7000, 6700,
+  7500, 7100, 7900, 7400, 8300, 7900, 8800, 8400, 9200,
 ];
 
 /** Live-update wave — appended points cycle through this shape. */
-export const demoSeriesNext: number[] = [95, 90, 98, 94, 101, 97, 105];
+export const demoSeriesNext: number[] = [9500, 9000, 9800, 9400, 10100, 9700, 10500];
 
 export const demoAudience = [
   { label: "25–34", pct: 42, color: "#1d4ed8" },

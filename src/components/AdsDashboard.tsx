@@ -115,7 +115,7 @@ function LiveChart({ active }: { active: boolean }) {
     const line = series.map((v, i) => `${i === 0 ? "M" : "L"}${px(i).toFixed(1)},${py(v).toFixed(1)}`).join(" ");
     const area = `${line} L${px(n - 1).toFixed(1)},${H - PAD.b} L${PAD.l},${H - PAD.b} Z`;
     const convLine = series
-      .map((v, i) => `${i === 0 ? "M" : "L"}${px(i).toFixed(1)},${py(v * 0.2 + 8).toFixed(1)}`)
+      .map((v, i) => `${i === 0 ? "M" : "L"${px(i).toFixed(1)},${py(v * 0.2 + 200).toFixed(1)}`)
       .join(" ");
     const xTicks = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d, i) => ({
       x: px(Math.round((i * (n - 1)) / 6)),
@@ -429,13 +429,13 @@ export function AdsDashboard() {
         </div>
 
         {/* chart + audience */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_290px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[inmax(0,1fr)_290px]">
           <LiveChart active={inView} />
           <AudiencePanel active={inView} />
         </div>
 
         {/* campaigns + creatives */}
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_220px]">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[inmax(0,1fr)_220px]">
           <CampaignTable active={inView} />
           <div className="space-y-2">
             <div className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-faint">

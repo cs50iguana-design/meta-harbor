@@ -44,7 +44,7 @@ every version under the file's **History** button).
 
 | You want to change… | Look in `siteContent.ts` for… |
 | --- | --- |
-| The big hero headline | `hero.headlineLine1/2/3`, `hero.subheadline` |
+| The big hero headline | `hero.headline`, `hero.headlineAccent` (the blue part — keep its spelling identical to the end of `hero.headline`), `hero.subheadline` |
 | Menu bar labels | `nav.links` |
 | Service descriptions | `services.metaAds`, `services.youtubeSeo`, `services.videoEditing` |
 | The "what's included" chips | `metaAdsDetail.included` |
@@ -62,8 +62,9 @@ every version under the file's **History** button).
 
 ## 3. Make the contact form live (WhatsApp / email)
 
-Right now the WhatsApp number and email are intentionally left empty, so the
-site shows a polite "being set up" note. To go live, fill these fields in
+Your WhatsApp number and email are already filled in, so the buttons are
+live. If you ever clear them (set them to `""`), the site falls back to a
+polite "being set up" note. The live fields look like this in
 `siteContent.ts`:
 
 ```
@@ -187,7 +188,7 @@ zip.
 
 ## 8. Honesty guardrails (please keep)
 
-Every simulated dashboard on the site is labeled "Illustrative
-demonstration — fictional data". That label — and the absence of invented
-clients, testimonials, or results — is the trust position of the whole site.
-When you edit, keep those labels and the footer honesty note intact.
+Every simulated dashboard on the site is labeled "Sample data". That label —
+and the absence of invented clients, testimonials, or results — is the trust
+position of the whole site. When you edit, keep those labels and the footer
+honesty note intact.
