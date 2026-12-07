@@ -112,7 +112,7 @@ export const clips: Clip[] = [
     title: "Summer sale",
     tag: "Promo",
     src: "/videos/reel-02-retail.mp4",
-    poster: "/videos/reel-02-retail.mp4",
+    poster: "/videos/reel-02-retail.jpg",
     meta: "0:06 · 9:16",
   },
   {
