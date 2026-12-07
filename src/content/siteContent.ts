@@ -65,7 +65,7 @@ export const site = {
     headline: "Turn your marketing into ",
     headlineAccent: "measurable growth.",
     subheadline:
-      "I plan and run Meta ad campaigns, YouTube SEO and short-form video for small businesses, with numbers you can actually check.",
+      "I plan, run and report Meta ad campaigns for small businesses — with numbers you can actually check. YouTube SEO and short-form video feed into the same system.",
     primaryCtaLabel: "Start a conversation",
     secondaryCtaLabel: "See the services",
     snapshot: {
@@ -91,9 +91,10 @@ export const site = {
     flagship: {
       title: "Meta Ads",
       description:
-        "Campaign strategy, daily management and creative testing for Facebook and Instagram ads.",
+        "Campaign strategy, daily management and creative testing for Facebook and Instagram ads — built on AI-assisted research and human judgement.",
       features: [
         "Strategy and campaign structure",
+        "AI-assisted competitor and market research",
         "Daily management and optimisation",
         "Creative testing and weekly reporting",
       ],
@@ -114,8 +115,9 @@ export const site = {
   ------------------------------------------------------------------ */
   work: {
     eyebrow: "Work",
-    heading: "Sample campaigns",
-    intro: "Sample ads and short-form edits, built to show the format.",
+    heading: "Campaign formats",
+    intro:
+      "Feed ads, Reels creatives and short-form edits — the formats every campaign ships with, shown exactly as they appear in the apps.",
     ads: {
       tabs: [
         { id: "instagram", label: "Instagram" },
@@ -151,7 +153,7 @@ export const site = {
       {
         title: "Market research",
         description:
-          "Audience, competitor and market research, assisted by AI tools.",
+          "AI-assisted competitor analysis — their ads, angles and offers — plus audience and market research, verified and shaped by a human strategist.",
       },
       {
         title: "Campaign design",
@@ -172,10 +174,17 @@ export const site = {
   why: {
     eyebrow: "About",
     heading: "Why Meta Harbor",
+    bioLead: "Ali Umer · Founder",
+    bioTag: "Freelancing since 2022",
+    bio: "I've worked with Meta ads since I started freelancing in 2022, and it has been my core focus ever since. Along the way I've built hands-on experience across the whole digital workflow — video editing, coding, and AI-automated systems — so nothing in your campaign is left to guesswork. A jack of all trades on paper; in practice, one focus: Meta advertising that performs.",
     items: [
       {
         lead: "You talk to the person doing the work",
         body: "No account managers, no hand-offs. Your questions get answered the same day.",
+      },
+      {
+        lead: "AI-speed research, human judgement",
+        body: "Competitor analysis, market research and strategy drafts run through AI tooling — then I review, decide and own every call.",
       },
       {
         lead: "One clear report, every week",
@@ -219,8 +228,6 @@ export const site = {
     intro:
       "Tell me what you sell and where you want to take it. I reply within one business day.",
     formNameLabel: "Your name",
-    formBusinessLabel: "Business name",
-    formBusinessOptional: "(optional)",
     formEmailLabel: "Your email",
     formInterestLabel: "Interested in",
     interests: [
@@ -231,16 +238,18 @@ export const site = {
     ],
     formMessageLabel: "What do you want advertising to do for your business?",
     submitLabel: "Send message",
-    formNote: "Sends through WhatsApp or your email app, whichever you prefer.",
-    preparedNote: "Message ready — opening your email app with it pre-filled.",
+    sendingLabel: "Sending…",
+    formNote: "Your message goes straight to my inbox — no redirects, no apps.",
+    successNote:
+      "Thank you! Your message has been sent successfully. We'll get back to you soon.",
+    errorNote:
+      "Something went wrong sending your message. Please try again — your details are still here.",
   },
 
   /* ------------------------------------------------------------------
      FOOTER
   ------------------------------------------------------------------ */
-  footer: {
-    honestyNote: "Sample data shown throughout — not client results.",
-  },
+  footer: {},
 };
 
 /* The TypeScript type is derived automatically — do not edit below. */
