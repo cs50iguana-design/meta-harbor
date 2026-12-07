@@ -9,6 +9,7 @@
 
 export type FeedAd = {
   id: string;
+  platform: "instagram" | "facebook";
   handle: string;
   avatar: string;
   primaryText: string;
@@ -16,6 +17,10 @@ export type FeedAd = {
   headline: string;
   cta: string;
   likes: string;
+  /* Facebook link card */
+  domain?: string;
+  comments?: string;
+  shares?: string;
 };
 
 export type ReelAd = {
@@ -32,6 +37,7 @@ export type ReelAd = {
 /* Instagram feed placement */
 export const instagramAd: FeedAd = {
   id: "ig-salon",
+  platform: "instagram",
   handle: "velvetco.salon",
   avatar: "/images/ads/avatar-velvet.svg",
   primaryText: "Fresh colour for the new season — 20% off your first visit this week.",
@@ -44,6 +50,7 @@ export const instagramAd: FeedAd = {
 /* Facebook feed placement */
 export const facebookAd: FeedAd = {
   id: "fb-restaurant",
+  platform: "facebook",
   handle: "Cedar & Coal Kitchen",
   avatar: "/images/ads/avatar-cedar.svg",
   primaryText: "Friday Family Feast is back — one platter, everyone happy, 20% off all week.",
@@ -51,6 +58,9 @@ export const facebookAd: FeedAd = {
   headline: "Friday Family Feast — 20% off",
   cta: "Order now",
   likes: "1,206",
+  domain: "cedarandcoalkitchen.com",
+  comments: "94",
+  shares: "37",
 };
 
 /* Reels placement — cycles vertically inside the phone */
