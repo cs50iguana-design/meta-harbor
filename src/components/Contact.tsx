@@ -12,25 +12,70 @@ function WaIcon() {
   );
 }
 
+type Status = "idle" | "sending" | "success" | "error";
+
+/* Web3Forms access key — a public endpoint identifier (safe to expose,
+   like a Formspree form ID). Submissions are delivered to the owner's
+   email; no secret credentials are used anywhere in this bundle. */
+const WEB3FORMS_KEY = "4d6b9cc4-eb33-4fb7-9bf1-c57e281b0248";
+const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+
 export function Contact() {
   const c = site.contactSection;
+  const [status, setStatus] = useState<Status>("idle");
   const [note, setNote] = useState(c.formNote);
 
-  /* Static export — the form hands off to the visitor's email app. */
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const subject = `New inquiry — ${data.get("interest") ?? "Meta Harbor"}`;
-    const body = [
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Interested in: ${data.get("interest")}`,
-      "",
-      String(data.get("message") ?? ""),
-    ].join("\n");
-    setNote(c.preparedNote);
-    window.location.href = `mailto:${site.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (status === "sending") return;
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    /* Client-side validation (mirrors the HTML5 required attributes) */
+    const name = String(data.get("name") ?? "").trim();
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    if (!name || !email || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      setNote("Please fill in your name, a valid email and your message.");
+      return;
+    }
+
+    setStatus("sending");
+    setNote(c.formNote);
+
+    try {
+      const res = await fetch(WEB3FORMS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: "New Meta Harbor Website Inquiry",
+          from_name: `${name} — Meta Harbor website`,
+          name,
+          email,
+          interest: String(data.get("interest") ?? ""),
+          message,
+          botcheck: data.get("botcheck") ?? "",
+        }),
+      });
+      const json = (await res.json()) as { success?: boolean; message?: string };
+
+      if (res.ok && json.success) {
+        setStatus("success");
+        setNote(c.successNote);
+        form.reset(); /* clear the fields only after a successful send */
+      } else {
+        throw new Error(json.message || `Request failed (${res.status})`);
+      }
+    } catch {
+      setStatus("error");
+      setNote(c.errorNote); /* entered information is preserved for a retry */
+    }
   }
+
+  const busy = status === "sending";
 
   return (
     <section className="sec contact" id="contact">
@@ -58,19 +103,28 @@ export function Contact() {
 
           <Reveal className="form-card">
             <form onSubmit={onSubmit}>
+              {/* honeypot — hidden from humans, catches spam bots */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hp-field"
+                aria-hidden="true"
+              />
               <div className="form-row">
                 <div className="field">
                   <label htmlFor="f-name">{c.formNameLabel} <b>*</b></label>
-                  <input id="f-name" name="name" type="text" placeholder="Your name" autoComplete="name" required />
+                  <input id="f-name" name="name" type="text" placeholder="Your name" autoComplete="name" required disabled={busy} />
                 </div>
                 <div className="field">
                   <label htmlFor="f-email">{c.formEmailLabel} <b>*</b></label>
-                  <input id="f-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required />
+                  <input id="f-email" name="email" type="email" placeholder="you@example.com" autoComplete="email" required disabled={busy} />
                 </div>
               </div>
               <div className="field">
                 <label htmlFor="f-interest">{c.formInterestLabel}</label>
-                <select id="f-interest" name="interest" defaultValue={c.interests[0]}>
+                <select id="f-interest" name="interest" defaultValue={c.interests[0]} disabled={busy}>
                   {c.interests.map((i) => (
                     <option key={i} value={i}>{i}</option>
                   ))}
@@ -78,13 +132,22 @@ export function Contact() {
               </div>
               <div className="field">
                 <label htmlFor="f-msg">{c.formMessageLabel} <b>*</b></label>
-                <textarea id="f-msg" name="message" placeholder="A few lines are enough." required />
+                <textarea id="f-msg" name="message" placeholder="A few lines are enough." required disabled={busy} />
               </div>
-              <button className="btn btn-primary" type="submit">
-                {c.submitLabel}
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7Z" /></svg>
+              <button className="btn btn-primary" type="submit" disabled={busy}>
+                {busy ? (
+                  <>
+                    <span className="spinner" aria-hidden="true" />
+                    {c.sendingLabel}
+                  </>
+                ) : (
+                  <>
+                    {c.submitLabel}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M22 2 11 13" /><path d="M22 2 15 22l-4-9-9-4 20-7Z" /></svg>
+                  </>
+                )}
               </button>
-              <p className="form-note" role="status">{note}</p>
+              <p className={`form-note ${status === "success" ? "ok" : status === "error" ? "err" : ""}`} role="status" aria-live="polite">{note}</p>
             </form>
           </Reveal>
         </div>

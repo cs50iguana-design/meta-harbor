@@ -33,8 +33,8 @@ export type ReelAd = {
 export const instagramAd: FeedAd = {
   id: "ig-salon",
   handle: "velvetco.salon",
-  avatar: "/images/ads/salon-feed.svg",
-  primaryText: "Self-care season starts with fresh colour. Book this week and take 20% off your first visit.",
+  avatar: "/images/ads/avatar-velvet.svg",
+  primaryText: "Fresh colour for the new season — 20% off your first visit this week.",
   creative: "/images/ads/salon-feed.svg",
   headline: "20% off your first visit",
   cta: "Book now",
@@ -45,8 +45,8 @@ export const instagramAd: FeedAd = {
 export const facebookAd: FeedAd = {
   id: "fb-restaurant",
   handle: "Cedar & Coal Kitchen",
-  avatar: "/images/ads/restaurant-feed.svg",
-  primaryText: "Friday Family Feast is back. One platter, everyone happy — 20% off all week.",
+  avatar: "/images/ads/avatar-cedar.svg",
+  primaryText: "Friday Family Feast is back — one platter, everyone happy, 20% off all week.",
   creative: "/images/ads/restaurant-feed.svg",
   headline: "Friday Family Feast — 20% off",
   cta: "Order now",
@@ -112,7 +112,7 @@ export const clips: Clip[] = [
     title: "Summer sale",
     tag: "Promo",
     src: "/videos/reel-02-retail.mp4",
-    poster: "/videos/reel-02-retail.jpg",
+    poster: "/videos/reel-02-retail.mp4",
     meta: "0:06 · 9:16",
   },
   {
